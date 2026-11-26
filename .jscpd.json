@@ -1,0 +1,17 @@
+{
+  "pattern": "**/*.cs",
+  "ignore": [
+    "**/bin/**",
+    "**/obj/**",
+    "**/.godot/**",
+    "**/addons/**",
+    "**/Tools/Generated/**",
+    "**/*.g.cs",
+    "**/*.generated.cs"
+  ],
+  "minTokens": 100,
+  "minLines": 10,
+  "mode": "weak",
+  "reporters": ["console", "html", "json"],
+  "output": "TestResults/duplication"
+}

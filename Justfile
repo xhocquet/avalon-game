@@ -170,6 +170,11 @@ clean-deep:
 lint-comments min="3" top="0":
     & .\scripts\lint-comments.ps1 -MinLines {{ min }} -Top {{ top }}
 
+# Scan C# duplicates; HTML and JSON reports go to TestResults/duplication (requires Node.js).
+[group('lint')]
+lint-duplicates:
+    npx --yes jscpd@5.4.3 client server sim --config .jscpd.json
+
 ### Deployment ##################################################################
 # Config comes from .env at the repo root (copy .env.example). See docs/deployment.md.
 #
