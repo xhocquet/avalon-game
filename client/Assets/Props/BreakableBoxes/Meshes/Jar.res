@@ -1,3 +1,0 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:c60cf25d3756fd7986f19a6fb121db958f5dae02b6e97ab8df6532c9d56e3d5a
-size 18650

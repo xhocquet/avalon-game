@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://jt4rwdk0j6k6" path="res://Scripts/Editor/SimMarkerNode.cs" id="4_marker"]
 [ext_resource type="Shader" uid="uid://1vr58k1171gu" path="res://Assets/FX/Shaders/CircleLoading.gdshader" id="5_loading"]
 [ext_resource type="PackedScene" path="res://Scenes/FX/TurretArrowVolley.tscn" id="6_volley"]
+[ext_resource type="Texture2D" path="res://Assets/Portraits/Minimap/Turret.webp" id="7_minimap"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_loading"]
 render_priority = 0
@@ -50,3 +51,10 @@ position = Vector3(0, 3.7, 0.8)
 
 [node name="West" type="Marker3D" parent="ArrowLaunchPoints"]
 position = Vector3(-0.8, 3.85, 0)
+
+[node name="MinimapMarker" type="Sprite3D" parent="." index="5"]
+layers = 2
+pixel_size = 0.014875
+billboard = 1
+no_depth_test = true
+texture = ExtResource("7_minimap")
