@@ -31,7 +31,7 @@
 [ext_resource type="PackedScene" uid="uid://dhh3i5ijg58fo" path="res://Scenes/Heroes/Skinwalker.tscn" id="28_3kenh"]
 [ext_resource type="PackedScene" uid="uid://cuh0tkyxt3hv" path="res://Scenes/FX/HexGate.tscn" id="28_8obd1"]
 [ext_resource type="PackedScene" uid="uid://ctd5irvpu30tj" path="res://Scenes/Heroes/SnailHead.tscn" id="29_7ykkm"]
-[ext_resource type="PackedScene" uid="uid://3ded1f06hab5" path="res://Scenes/Objects/WaterBottle.tscn" id="29_iwewf"]
+[ext_resource type="PackedScene" uid="uid://boyeji276spkg" path="res://Scenes/Objects/WaterResource.tscn" id="29_iwewf"]
 [ext_resource type="Shader" uid="uid://l0uvbj0raqeo" path="res://Scenes/FX/CartoonFire.gdshader" id="30_jx5j3"]
 [ext_resource type="Texture2D" uid="uid://crf7v0er3rxt8" path="res://Assets/Props/Water/FoamMask.png" id="31_rok63"]
 [ext_resource type="PackedScene" uid="uid://bus13us8cbjnk" path="res://Scenes/FX/BotwExplosion.tscn" id="32_84wms"]
