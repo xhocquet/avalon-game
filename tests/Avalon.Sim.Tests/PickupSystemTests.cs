@@ -46,12 +46,16 @@ public class PickupSystemTests {
     collector.BeginTick(1);
     frame.EventRaiser = collector;
     new PickupSystem().Update(ref frame);
-    collector.Count.Should().Be(1);
+    collector.Count.Should().Be(2);
     var reward = collector.Collected[0].Should().BeOfType<RewardGainedEvent>().Subject;
     reward.TeamId.Should().Be(frame.GetReadOnly<Team>(heroEntity).TeamId);
     reward.ResourceTypeId.Should().Be(AssetIds.PickupTypeWater);
     reward.ResourceAmount.Should().Be(7);
     reward.Position.Should().Be(heroPosition);
+    var collected = collector.Collected[1].Should().BeOfType<PickupCollectedEvent>().Subject;
+    collected.Position.Should().Be(heroPosition);
+    collected.TypeAssetId.Should().Be(AssetIds.PickupTypeWater);
+    collected.Mode.Should().Be(EventMode.Synced);
 
     frame = harness.Frame;
     heroEntity = FindHero(ref frame, playerId: 1);

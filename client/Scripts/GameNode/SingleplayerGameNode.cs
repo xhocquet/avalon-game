@@ -148,7 +148,7 @@ public partial class SingleplayerGameNode : GameNode {
     Input.BindFactionCatalog(_factions);
     var teamBaseScene = GD.Load<PackedScene>(Scenes.TeamBase);
     var turretScene = GD.Load<PackedScene>(Scenes.Turret);
-    var pickupScene = GD.Load<PackedScene>(Scenes.WaterBottle);
+    var pickupScene = GD.Load<PackedScene>(Scenes.WaterResource);
     var oasisScene = GD.Load<PackedScene>(Scenes.Oasis);
     foreach (var faction in _factions.Entries) {
       TryPrewarm(_pool, faction.HeroScene, _sesCfg.MaxPlayers, $"{faction.DisplayName} hero");
@@ -168,7 +168,7 @@ public partial class SingleplayerGameNode : GameNode {
   private UnitViewFactory CreateFactory() {
     var teamBaseScene = GD.Load<PackedScene>(Scenes.TeamBase);
     var turretScene = GD.Load<PackedScene>(Scenes.Turret);
-    var pickupScene = GD.Load<PackedScene>(Scenes.WaterBottle);
+    var pickupScene = GD.Load<PackedScene>(Scenes.WaterResource);
     var oasisScene = GD.Load<PackedScene>(Scenes.Oasis);
     return new UnitViewFactory(_factions, teamBaseScene, turretScene, pickupScene, oasisScene,
       BrokenViewScenes, GetNodeOrNull("World"));

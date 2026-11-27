@@ -127,7 +127,7 @@ public partial class LoadingScreen : CanvasLayer {
     Add(Scenes.TeamBase);
     Add(Scenes.Turret);
     Add(Scenes.Crystal);
-    Add(Scenes.WaterBottle);
+    Add(Scenes.WaterResource);
     Add(Scenes.Oasis);
     Add(gameType.WorldScenePath);
     Add(gameType.GameScenePath);

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Meesles.Avalon.Sim.Assets;
 using Meesles.Avalon.Sim.Components;
+using xpTURN.Klotho.Core;
 using xpTURN.Klotho.Deterministic.Math;
 using xpTURN.Klotho.ECS;
 
@@ -41,6 +42,12 @@ public class PickupSystem : ISystem {
           RewardNotifications.Raise(ref frame, collector.Entity, collector.Position,
             resourceTypeId: pickup.TypeAssetId, resourceAmount: gained);
 
+        if (frame.EventRaiser != null) {
+          var collected = EventPool.Get<PickupCollectedEvent>();
+          collected.Position = pickupTransform.Position;
+          collected.TypeAssetId = pickup.TypeAssetId;
+          frame.EventRaiser.RaiseEvent(collected);
+        }
         _collected.Add(pickupEntity);
         break;
       }

@@ -28,5 +28,7 @@ public static class SimulationEventTypeIds {
 
   public const int UnitCleansed = 124;
 
-  // Next free id: 125
+  public const int PickupCollected = 125;
+
+  // Next free id: 126
 }

@@ -41,6 +41,8 @@ public class VfxManager {
   private Mesh _attackLineMesh;
   private IKlothoEngine _engine;
   private IDisposable _rewardSub;
+  private IDisposable _pickupCollectedSub;
+  private PackedScene _pickupScene;
   private PackedScene _hairballScene;
   private readonly Dictionary<int, AutoAttackHairball> _hairballs = new();
 
@@ -49,6 +51,7 @@ public class VfxManager {
     _view = view;
     _engine = engine;
     _rewardSub = events.OnConfirmed<RewardGainedEvent>(HandleReward);
+    _pickupCollectedSub = events.OnConfirmed<PickupCollectedEvent>(HandlePickupCollected);
     _attackLineMesh = DebugAttackLine.CreateMesh();
     // OnFx, not OnPredicted: a local host verifies every tick, so nothing arrives on the predicted
     // stream there and VFX subscribed to it play only in networked matches. A mispredicted flash is
@@ -66,6 +69,8 @@ public class VfxManager {
   public void Detach() {
     _rewardSub?.Dispose();
     _rewardSub = null;
+    _pickupCollectedSub?.Dispose();
+    _pickupCollectedSub = null;
     foreach (var ball in _hairballs.Values)
       if (GodotObject.IsInstanceValid(ball)) ball.QueueFree();
     _hairballs.Clear();
@@ -130,6 +135,21 @@ public class VfxManager {
 
   private void ClearHairball(int attackerId) {
     if (_hairballs.Remove(attackerId, out var ball) && GodotObject.IsInstanceValid(ball)) ball.QueueFree();
+  }
+
+  private void HandlePickupCollected(PickupCollectedEvent evt) {
+    if (_view == null || evt.TypeAssetId != AssetIds.PickupTypeWater) return;
+    _pickupScene ??= GD.Load<PackedScene>(Scenes.WaterResource);
+    var position = evt.Position.ToVector3();
+    Node3D source = null;
+    foreach (var child in _view.GetChildren()) {
+      if (child is not PickupEntity pickup || pickup.GlobalPosition.DistanceSquaredTo(position) > 0.01f) continue;
+      source = pickup.GetNode<Node3D>("Spinner");
+      break;
+    }
+    var effect = new PickupCollectEffect();
+    _view.AddChild(effect);
+    effect.Start(_pickupScene, position, source);
   }
 
   private void HandleReward(RewardGainedEvent evt) {

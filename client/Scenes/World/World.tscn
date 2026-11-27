@@ -24,7 +24,7 @@
 [ext_resource type="PackedScene" uid="uid://do0rarfh4frcx" path="res://Scenes/Objects/Shop2.tscn" id="9_jvdyq"]
 [ext_resource type="PackedScene" uid="uid://lsvs8a7urkca" path="res://Scenes/Objects/RockC.tscn" id="9_p7pgw"]
 [ext_resource type="Texture2D" uid="uid://dyaeoq1mqg00e" path="res://Assets/Props/Ground/splatmap.jpg" id="12_jclsg"]
-[ext_resource type="PackedScene" uid="uid://3ded1f06hab5" path="res://Scenes/Objects/WaterBottle.tscn" id="23_qs546"]
+[ext_resource type="PackedScene" path="res://Scenes/Objects/WaterResource.tscn" id="23_qs546"]
 [ext_resource type="PackedScene" uid="uid://cuh0tkyxt3hv" path="res://Scenes/FX/HexGate.tscn" id="29_3a4wv"]
 [ext_resource type="Script" uid="uid://psowgtx4ak4p" path="res://Scripts/UI/MinimapBounds.cs" id="minimap_bounds"]
 [ext_resource type="Texture2D" uid="uid://cjc5yl2n0xnti" path="res://Assets/UI/Minimap/avalon.png" id="minimap_texture"]
@@ -952,20 +952,20 @@ skeleton = NodePath("../..")
 transform = Transform3D(-0.6993848, 0.0034894391, 0.7147369, 0.002371637, 0.99999386, -0.0025614055, -0.7147413, -9.631143e-05, -0.69938916, -15.196715, 0.037751418, 14.799432)
 skeleton = NodePath("../..")
 
-[node name="WaterBottle" parent="." unique_id=1051827350 instance=ExtResource("23_qs546")]
+[node name="WaterResource" parent="." unique_id=1051827350 instance=ExtResource("23_qs546")]
 transform = Transform3D(0.29044408, 0.1468538, -0.94555604, -0.4512202, 0.89241266, -4.4703484e-08, 0.8438262, 0.426654, 0.32545936, -7.5775213, 0, -0.70916724)
 
-[node name="WaterBottle2" parent="." unique_id=1918907889 instance=ExtResource("23_qs546")]
+[node name="WaterResource2" parent="." unique_id=1918907889 instance=ExtResource("23_qs546")]
 transform = Transform3D(0.89241266, 0.45122018, 0, -0.45122018, 0.89241266, 0, 0, 0, 1, -4.48044, 0, -5.15185)
 
-[node name="WaterBottle3" parent="." unique_id=1338173970 instance=ExtResource("23_qs546")]
+[node name="WaterResource3" parent="." unique_id=1338173970 instance=ExtResource("23_qs546")]
 transform = Transform3D(0.89241266, 0.45122018, 0, -0.45122018, 0.89241266, 0, 0, 0, 1, 3.4396567, 0, -5.390441)
 
-[node name="WaterBottle5" parent="." unique_id=469624519 instance=ExtResource("23_qs546")]
+[node name="WaterResource5" parent="." unique_id=469624519 instance=ExtResource("23_qs546")]
 transform = Transform3D(0.89241266, 0.45122018, 0, -0.45122018, 0.89241266, 0, 0, 0, 1, 6.767416, 0, 2.363336)
 
-[node name="WaterBottle6" parent="." unique_id=967606568 instance=ExtResource("23_qs546")]
+[node name="WaterResource6" parent="." unique_id=967606568 instance=ExtResource("23_qs546")]
 transform = Transform3D(0.89241266, 0.45122018, 0, -0.45122018, 0.89241266, 0, 0, 0, 1, -5.839138, 0, 4.8589406)
 
-[node name="WaterBottle4" parent="." unique_id=2052654897 instance=ExtResource("23_qs546")]
+[node name="WaterResource4" parent="." unique_id=2052654897 instance=ExtResource("23_qs546")]
 transform = Transform3D(0.8924126, 0.45122018, 0, -0.45122015, 0.89241266, 0, 0, 0, 0.99999994, 1.4898753, 0, 6.7650795)
