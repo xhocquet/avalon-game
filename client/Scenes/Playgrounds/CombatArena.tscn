@@ -4,7 +4,7 @@
 [ext_resource type="Material" uid="uid://cowspplyfkffa" path="res://addons/constructive_telegraphs/resources/con_telegraph_next_pass.tres" id="1_telegraph"]
 [ext_resource type="Shader" uid="uid://drbvqj4wsvdbh" path="res://Assets/FX/Shaders/grid.gdshader" id="2_grid"]
 [ext_resource type="PackedScene" uid="uid://27ja1dxjwmub" path="res://Scenes/Objects/Turret2.tscn" id="5_turret"]
-[ext_resource type="PackedScene" uid="uid://qjurpo3ywmsk" path="res://Scenes/Objects/Container2.tscn" id="6_crystal"]
+[ext_resource type="PackedScene" uid="uid://qjurpo3ywmsk" path="res://Scenes/Objects/TeamBase.tscn" id="6_crystal"]
 [ext_resource type="PackedScene" uid="uid://c4gqw5blm3y8s" path="res://Scenes/Objects/Spawn.tscn" id="7_spawn"]
 [ext_resource type="PackedScene" uid="uid://do0rarfh4frcx" path="res://Scenes/Objects/Shop2.tscn" id="9_shop"]
 
@@ -66,7 +66,7 @@ mesh = SubResource("PlaneMesh_ground")
 
 [node name="Team1" type="Node3D" parent="NavigationRegion3D" unique_id=280206770]
 
-[node name="Container" parent="NavigationRegion3D/Team1" unique_id=248095135 instance=ExtResource("6_crystal")]
+[node name="TeamBase" parent="NavigationRegion3D/Team1" unique_id=248095135 instance=ExtResource("6_crystal")]
 transform = Transform3D(-0.76557654, 0, 0.23214765, 0, 0.8, 0, -0.23214765, 0, -0.76557654, -40, 0, 40)
 
 [node name="Turret" parent="NavigationRegion3D/Team1" unique_id=1680124023 instance=ExtResource("5_turret")]
@@ -85,7 +85,7 @@ Team = 1
 
 [node name="Team2" type="Node3D" parent="NavigationRegion3D" unique_id=1905454222]
 
-[node name="Container" parent="NavigationRegion3D/Team2" unique_id=424625563 instance=ExtResource("6_crystal")]
+[node name="TeamBase" parent="NavigationRegion3D/Team2" unique_id=424625563 instance=ExtResource("6_crystal")]
 transform = Transform3D(0.7983737, 0, 0.05098489, 0, 0.8, 0, -0.05098489, 0, 0.7983737, 40, 0, -40)
 
 [node name="Turret" parent="NavigationRegion3D/Team2" unique_id=1133703093 instance=ExtResource("5_turret")]
@@ -104,7 +104,7 @@ Team = 2
 
 [node name="Team3" type="Node3D" parent="NavigationRegion3D" unique_id=677105795]
 
-[node name="Container" parent="NavigationRegion3D/Team3" unique_id=1798342109 instance=ExtResource("6_crystal")]
+[node name="TeamBase" parent="NavigationRegion3D/Team3" unique_id=1798342109 instance=ExtResource("6_crystal")]
 transform = Transform3D(0.1146006, 0, -0.7917492, 0, 0.8, 0, 0.7917492, 0, 0.1146006, 40, 0, 40)
 
 [node name="Turret" parent="NavigationRegion3D/Team3" unique_id=751321276 instance=ExtResource("5_turret")]
@@ -123,7 +123,7 @@ Team = 3
 
 [node name="Team4" type="Node3D" parent="NavigationRegion3D" unique_id=1529899528]
 
-[node name="Container" parent="NavigationRegion3D/Team4" unique_id=1767042769 instance=ExtResource("6_crystal")]
+[node name="TeamBase" parent="NavigationRegion3D/Team4" unique_id=1767042769 instance=ExtResource("6_crystal")]
 transform = Transform3D(-0.031142792, 0, 0.7993936, 0, 0.8, 0, -0.7993936, 0, -0.031142792, -40, 0, -40)
 
 [node name="Turret" parent="NavigationRegion3D/Team4" unique_id=640605772 instance=ExtResource("5_turret")]

@@ -18,6 +18,9 @@ public partial class CameraController : Camera3D {
   private const float GodmodePitchMaxDeg = 89f;
   private const float GodmodePitchMinDeg = -89f;
 
+  [Export] public bool LimitZoomToDefaultDistance { get; set; }
+  [Export] public float MinimumZoomDistance { get; set; } = ZoomMin;
+
   private Node3D _followTarget;
   private bool _isCameraLocked;
   private bool _isFocusHeld;
@@ -93,10 +96,13 @@ public partial class CameraController : Camera3D {
 
     if (@event is InputEventMouseButton { Pressed: true } mb) {
       var prevZoom = _zoomDistance;
+      var zoomMax = LimitZoomToDefaultDistance
+        ? DefaultHeight / Mathf.Sin(Mathf.DegToRad(-FollowPitchDegrees))
+        : ZoomMax;
       if (mb.ButtonIndex == MouseButton.WheelUp)
-        _zoomDistance = Mathf.Clamp(_zoomDistance - ZoomStep, ZoomMin, ZoomMax);
+        _zoomDistance = Mathf.Clamp(_zoomDistance - ZoomStep, MinimumZoomDistance, zoomMax);
       if (mb.ButtonIndex == MouseButton.WheelDown)
-        _zoomDistance = Mathf.Clamp(_zoomDistance + ZoomStep, ZoomMin, ZoomMax);
+        _zoomDistance = Mathf.Clamp(_zoomDistance + ZoomStep, MinimumZoomDistance, zoomMax);
       if (_mode == CameraMode.Free && _zoomDistance != prevZoom)
         GlobalPosition += GlobalTransform.Basis.Z * (_zoomDistance - prevZoom);
     }

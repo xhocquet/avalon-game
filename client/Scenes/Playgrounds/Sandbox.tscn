@@ -19,14 +19,14 @@
 [ext_resource type="Texture2D" uid="uid://vkfdijmbudqu" path="res://Assets/Props/Ground/texture3/ground_0013_roughness_2k.jpg" id="17_o4qml"]
 [ext_resource type="Texture2D" uid="uid://dyaeoq1mqg00e" path="res://Assets/Props/Ground/splatmap.jpg" id="18_gg0cj"]
 [ext_resource type="PackedScene" uid="uid://27ja1dxjwmub" path="res://Scenes/Objects/Turret2.tscn" id="19_k41nq"]
-[ext_resource type="PackedScene" uid="uid://qjurpo3ywmsk" path="res://Scenes/Objects/Container2.tscn" id="20_mm73m"]
+[ext_resource type="PackedScene" uid="uid://qjurpo3ywmsk" path="res://Scenes/Objects/TeamBase.tscn" id="20_mm73m"]
 [ext_resource type="PackedScene" uid="uid://c4gqw5blm3y8s" path="res://Scenes/Objects/Spawn.tscn" id="21_hnw25"]
 [ext_resource type="PackedScene" uid="uid://do0rarfh4frcx" path="res://Scenes/Objects/Shop2.tscn" id="22_khp2f"]
 [ext_resource type="PackedScene" uid="uid://dixg6cag7iwnc" path="res://Scenes/Heroes/AllHairWizard.tscn" id="25_36e3y"]
 [ext_resource type="PackedScene" path="res://Scenes/FX/Heroes/AllHairWizard/HairLockMessy.tscn" id="25_l1q8x"]
 [ext_resource type="PackedScene" path="res://Scenes/FX/Heroes/AllHairWizard/HairLockWild.tscn" id="26_n2edn"]
 [ext_resource type="PackedScene" uid="uid://mlocswueicgs" path="res://Scenes/Heroes/CrystalGiant.tscn" id="26_o2o48"]
-[ext_resource type="PackedScene" uid="uid://c4um04dyla66r" path="res://Scenes/Objects/Fountain.tscn" id="27_dg1mo"]
+[ext_resource type="PackedScene" uid="uid://c4um04dyla66r" path="res://Scenes/Objects/WaterOasis.tscn" id="27_dg1mo"]
 [ext_resource type="PackedScene" uid="uid://ry63ypkrgtjk" path="res://Scenes/Heroes/PickleKnight.tscn" id="27_gwvee"]
 [ext_resource type="PackedScene" uid="uid://dhh3i5ijg58fo" path="res://Scenes/Heroes/Skinwalker.tscn" id="28_3kenh"]
 [ext_resource type="PackedScene" uid="uid://cuh0tkyxt3hv" path="res://Scenes/FX/HexGate.tscn" id="28_8obd1"]
@@ -307,7 +307,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, 40)
 [node name="Turret2" parent="NavigationRegion3D/Team1" unique_id=531032508 instance=ExtResource("19_k41nq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0, 30)
 
-[node name="Container" parent="NavigationRegion3D/Team1" unique_id=971075756 instance=ExtResource("20_mm73m")]
+[node name="TeamBase" parent="NavigationRegion3D/Team1" unique_id=971075756 instance=ExtResource("20_mm73m")]
 transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -40, 0, 40)
 
 [node name="Spawn" parent="NavigationRegion3D/Team1" unique_id=1750147463 instance=ExtResource("21_hnw25")]
@@ -326,7 +326,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, -40)
 [node name="Turret2" parent="NavigationRegion3D/Team2" unique_id=823099813 instance=ExtResource("19_k41nq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, -30)
 
-[node name="Container" parent="NavigationRegion3D/Team2" unique_id=123894650 instance=ExtResource("20_mm73m")]
+[node name="TeamBase" parent="NavigationRegion3D/Team2" unique_id=123894650 instance=ExtResource("20_mm73m")]
 transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 40, 0, -40)
 
 [node name="Spawn" parent="NavigationRegion3D/Team2" unique_id=170271985 instance=ExtResource("21_hnw25")]
@@ -345,7 +345,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 30)
 [node name="Turret2" parent="NavigationRegion3D/Team3" unique_id=234931221 instance=ExtResource("19_k41nq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, 40)
 
-[node name="Container" parent="NavigationRegion3D/Team3" unique_id=212411324 instance=ExtResource("20_mm73m")]
+[node name="TeamBase" parent="NavigationRegion3D/Team3" unique_id=212411324 instance=ExtResource("20_mm73m")]
 transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 40, 0, 40)
 
 [node name="Spawn" parent="NavigationRegion3D/Team3" unique_id=500623652 instance=ExtResource("21_hnw25")]
@@ -364,7 +364,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, -40)
 [node name="Turret2" parent="NavigationRegion3D/Team4" unique_id=2145533211 instance=ExtResource("19_k41nq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0, -30)
 
-[node name="Container" parent="NavigationRegion3D/Team4" unique_id=1545334481 instance=ExtResource("20_mm73m")]
+[node name="TeamBase" parent="NavigationRegion3D/Team4" unique_id=1545334481 instance=ExtResource("20_mm73m")]
 transform = Transform3D(0.17996083, 0, 0.7794961, 0, 0.8, 0, -0.7794961, 0, 0.17996083, -40, 0, -40)
 
 [node name="Spawn" parent="NavigationRegion3D/Team4" unique_id=1275283759 instance=ExtResource("21_hnw25")]
@@ -375,7 +375,7 @@ Team = 4
 transform = Transform3D(0.0054104626, 0, 0.99998534, 0, 1, 0, -0.99998534, 0, 0.0054104626, -41.40419, 0, -19.731106)
 Team = 4
 
-[node name="Fountain" parent="NavigationRegion3D" unique_id=73074752 instance=ExtResource("27_dg1mo")]
+[node name="WaterOasis" parent="NavigationRegion3D" unique_id=73074752 instance=ExtResource("27_dg1mo")]
 transform = Transform3D(200, 0, 0, 0, 200, 0, 0, 0, 200, 0, 0.1, 0)
 
 [node name="Gates" type="Node3D" parent="NavigationRegion3D" unique_id=1381230673]

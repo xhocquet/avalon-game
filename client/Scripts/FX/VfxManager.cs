@@ -15,7 +15,7 @@ namespace Meesles.Avalon.Client.Scripts.View;
 public class VfxManager {
   private const string ExplosionScenePath = "res://Scenes/FX/BotwExplosionMega.tscn";
   private const string TurretScenePath = Scenes.Turret;
-  private const string ContainerScenePath = Scenes.Container;
+  private const string TeamBaseScenePath = Scenes.TeamBase;
 
   // How long the red death silhouette lingers before it has fully faded out.
   private const float DeathTintFadeSeconds = 0.7f;
@@ -27,7 +27,7 @@ public class VfxManager {
 
   private static PackedScene _explosionScene;
   private static PackedScene _turretScene;
-  private static PackedScene _containerScene;
+  private static PackedScene _teamBaseScene;
 
   private readonly SkillCatalog _skills = SkillCatalog.CreateDefault();
 
@@ -193,7 +193,7 @@ public class VfxManager {
     if (_view == null) return;
     var position = ResolveDeathPosition(evt.UnitId, evt.Position);
     SpawnDeathExplosion(position);
-    SpawnDeathTint(ref _containerScene, ContainerScenePath, position);
+    SpawnDeathTint(ref _teamBaseScene, TeamBaseScenePath, position);
   }
 
   // Prefer the live view position when it's still around, but the entity is destroyed the same

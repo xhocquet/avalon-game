@@ -140,14 +140,19 @@ grow_vertical = 2
 
 [node name="MatchTimerLabel" type="Label" parent="DefaultUI" unique_id=1400288027]
 layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_bottom = 45.0
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -80.0
+offset_right = 80.0
+offset_bottom = 48.0
 grow_horizontal = 2
 theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = ExtResource("16_grid_panel")
 text = "0:00"
 label_settings = SubResource("LabelSettings_ie3ut")
 horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="SelectionRectangle" type="Panel" parent="DefaultUI" unique_id=1215130715]
 layout_mode = 1

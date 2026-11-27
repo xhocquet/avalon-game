@@ -146,7 +146,7 @@ public partial class SingleplayerGameNode : GameNode {
     _pool = new DefaultGodotEntityViewPool();
     _factions = FactionCatalog.CreateDefault();
     Input.BindFactionCatalog(_factions);
-    var containerScene = GD.Load<PackedScene>(Scenes.Container);
+    var teamBaseScene = GD.Load<PackedScene>(Scenes.TeamBase);
     var turretScene = GD.Load<PackedScene>(Scenes.Turret);
     var pickupScene = GD.Load<PackedScene>(Scenes.WaterBottle);
     var oasisScene = GD.Load<PackedScene>(Scenes.Oasis);
@@ -155,7 +155,7 @@ public partial class SingleplayerGameNode : GameNode {
       TryPrewarm(_pool, faction.MinionScene, 64, $"{faction.DisplayName} minion");
     }
 
-    TryPrewarm(_pool, containerScene, _sesCfg.MaxPlayers, "Container");
+    TryPrewarm(_pool, teamBaseScene, _sesCfg.MaxPlayers, "TeamBase");
     TryPrewarm(_pool, turretScene, _sesCfg.MaxPlayers * 2, "Turret");
     TryPrewarm(_pool, pickupScene, 32, "Pickup");
     TryPrewarm(_pool, oasisScene, 4, "Oasis");
@@ -166,11 +166,11 @@ public partial class SingleplayerGameNode : GameNode {
   }
 
   private UnitViewFactory CreateFactory() {
-    var containerScene = GD.Load<PackedScene>(Scenes.Container);
+    var teamBaseScene = GD.Load<PackedScene>(Scenes.TeamBase);
     var turretScene = GD.Load<PackedScene>(Scenes.Turret);
     var pickupScene = GD.Load<PackedScene>(Scenes.WaterBottle);
     var oasisScene = GD.Load<PackedScene>(Scenes.Oasis);
-    return new UnitViewFactory(_factions, containerScene, turretScene, pickupScene, oasisScene,
+    return new UnitViewFactory(_factions, teamBaseScene, turretScene, pickupScene, oasisScene,
       BrokenViewScenes, GetNodeOrNull("World"));
   }
 

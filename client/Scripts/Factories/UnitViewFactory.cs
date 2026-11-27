@@ -10,7 +10,7 @@ namespace Meesles.Avalon.Client.Scripts.Factories;
 
 public class UnitViewFactory(
   FactionCatalog factions,
-  PackedScene containerScene,
+  PackedScene teamBaseScene,
   PackedScene turretScene,
   PackedScene pickupScene = null,
   PackedScene oasisScene = null,
@@ -46,7 +46,7 @@ public class UnitViewFactory(
   }
 
   private static EntityViewNode FindStructure(Node node, Vector3 position, bool turret) {
-    if (node is EntityViewNode view && (turret ? view is TurretEntity : view is ContainerEntity) &&
+    if (node is EntityViewNode view && (turret ? view is TurretEntity : view is TeamBaseEntity) &&
         view.GlobalPosition.DistanceSquaredTo(position) < 0.01f)
       return view;
 
@@ -87,7 +87,7 @@ public class UnitViewFactory(
   }
 
   private PackedScene ResolveScene(Frame frame, EntityRef entity) {
-    if (frame.Has<Crystal>(entity)) return containerScene;
+    if (frame.Has<Crystal>(entity)) return teamBaseScene;
     if (frame.Has<Turret>(entity)) return turretScene;
     if (frame.Has<Pickup>(entity)) return pickupScene;
     if (frame.Has<Oasis>(entity)) return oasisScene;

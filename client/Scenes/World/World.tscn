@@ -1,34 +1,33 @@
 [gd_scene format=3 uid="uid://clk3ykagonl6k"]
 
-[ext_resource type="Texture2D" path="res://Assets/Props/SkyTests/Puffy_Sky-Evening_03-1024x512.png" id="1_evening_sky"]
+[ext_resource type="Texture2D" uid="uid://bprx6c1lwd1p6" path="res://Assets/Props/SkyTests/Puffy_Sky-Evening_03-1024x512.png" id="1_evening_sky"]
 [ext_resource type="Shader" uid="uid://dkl23k2monqos" path="res://Assets/FX/Shaders/WorldSplatmap.gdshader" id="1_kuxid"]
 [ext_resource type="Material" uid="uid://cowspplyfkffa" path="res://addons/constructive_telegraphs/resources/con_telegraph_next_pass.tres" id="1_telegraph"]
-[ext_resource type="Texture2D" path="res://Assets/Props/GroundTests/gravel_brown_s42.png" id="2_gravel"]
-[ext_resource type="Texture2D" path="res://Assets/Props/Ground/texture6/ground_0044_color_2k.jpg" id="2_gr6albedo"]
-[ext_resource type="Texture2D" path="res://Assets/Props/Ground/texture6/ground_0044_normal_opengl_2k.png" id="2_gr6normal"]
-[ext_resource type="Texture2D" path="res://Assets/Props/Ground/texture6/ground_0044_ao_2k.jpg" id="2_gr6ao"]
-[ext_resource type="Texture2D" path="res://Assets/Props/Ground/texture6/ground_0044_roughness_2k.jpg" id="2_gr6rough"]
-[ext_resource type="Texture2D" path="res://Assets/Props/Ground/texture6/ground_0044_height_2k.png" id="2_gr6height"]
 [ext_resource type="Texture2D" uid="uid://cnaqlf624yxyb" path="res://Assets/Props/Ground/texture3/ground_0013_color_2k.jpg" id="2_gr3albedo"]
 [ext_resource type="Texture2D" uid="uid://dqfh7hn7y4ydd" path="res://Assets/Props/Ground/texture3/ground_0013_ao_2k.jpg" id="2_gr3ao"]
 [ext_resource type="Texture2D" uid="uid://c6vp8tq02lrah" path="res://Assets/Props/Ground/texture3/ground_0013_height_2k.png" id="2_gr3height"]
 [ext_resource type="Texture2D" uid="uid://btkxvfpn5tpy8" path="res://Assets/Props/Ground/texture3/ground_0013_normal_opengl_2k.png" id="2_gr3normal"]
 [ext_resource type="Texture2D" uid="uid://vkfdijmbudqu" path="res://Assets/Props/Ground/texture3/ground_0013_roughness_2k.jpg" id="2_gr3rough"]
+[ext_resource type="Texture2D" uid="uid://dcwbkhf42u4gf" path="res://Assets/Props/Ground/texture6/ground_0044_color_2k.jpg" id="2_gr6albedo"]
+[ext_resource type="Texture2D" uid="uid://la0vyxt5m567" path="res://Assets/Props/Ground/texture6/ground_0044_ao_2k.jpg" id="2_gr6ao"]
+[ext_resource type="Texture2D" uid="uid://b4sxljrs6ed0u" path="res://Assets/Props/Ground/texture6/ground_0044_height_2k.png" id="2_gr6height"]
+[ext_resource type="Texture2D" uid="uid://bjabwjys53vd8" path="res://Assets/Props/Ground/texture6/ground_0044_normal_opengl_2k.png" id="2_gr6normal"]
+[ext_resource type="Texture2D" uid="uid://pg1mes41m2mg" path="res://Assets/Props/Ground/texture6/ground_0044_roughness_2k.jpg" id="2_gr6rough"]
+[ext_resource type="Texture2D" uid="uid://sm7up0cphi1o" path="res://Assets/Props/GroundTests/gravel_brown_s42.png" id="2_gravel"]
 [ext_resource type="PackedScene" uid="uid://27ja1dxjwmub" path="res://Scenes/Objects/Turret2.tscn" id="5_li7mh"]
-[ext_resource type="PackedScene" uid="uid://qjurpo3ywmsk" path="res://Scenes/Objects/Container2.tscn" id="6_ayvj0"]
+[ext_resource type="PackedScene" uid="uid://qjurpo3ywmsk" path="res://Scenes/Objects/TeamBase.tscn" id="6_ayvj0"]
 [ext_resource type="PackedScene" uid="uid://c4gqw5blm3y8s" path="res://Scenes/Objects/Spawn.tscn" id="7_2wqcu"]
 [ext_resource type="PackedScene" uid="uid://wxcpmxcd41gy" path="res://Scenes/Objects/Bush.tscn" id="7_87yka"]
 [ext_resource type="PackedScene" uid="uid://chagof3hsa6jp" path="res://Scenes/Objects/FirTreeSmall.tscn" id="7_ayvj0"]
-[ext_resource type="PackedScene" uid="uid://c4um04dyla66r" path="res://Scenes/Objects/Fountain.tscn" id="7_kuxid"]
+[ext_resource type="PackedScene" uid="uid://c4um04dyla66r" path="res://Scenes/Objects/WaterOasis.tscn" id="7_kuxid"]
 [ext_resource type="PackedScene" uid="uid://be6nrf0b8j4l0" path="res://Scenes/Objects/RockA.tscn" id="8_kjd5s"]
 [ext_resource type="PackedScene" uid="uid://do0rarfh4frcx" path="res://Scenes/Objects/Shop2.tscn" id="9_jvdyq"]
 [ext_resource type="PackedScene" uid="uid://lsvs8a7urkca" path="res://Scenes/Objects/RockC.tscn" id="9_p7pgw"]
 [ext_resource type="Texture2D" uid="uid://dyaeoq1mqg00e" path="res://Assets/Props/Ground/splatmap.jpg" id="12_jclsg"]
 [ext_resource type="PackedScene" uid="uid://3ded1f06hab5" path="res://Scenes/Objects/WaterBottle.tscn" id="23_qs546"]
 [ext_resource type="PackedScene" uid="uid://cuh0tkyxt3hv" path="res://Scenes/FX/HexGate.tscn" id="29_3a4wv"]
-
-[ext_resource type="Script" path="res://Scripts/UI/MinimapBounds.cs" id="minimap_bounds"]
-[ext_resource type="Texture2D" path="res://Assets/UI/Minimap/avalon.png" id="minimap_texture"]
+[ext_resource type="Script" uid="uid://psowgtx4ak4p" path="res://Scripts/UI/MinimapBounds.cs" id="minimap_bounds"]
+[ext_resource type="Texture2D" uid="uid://cjc5yl2n0xnti" path="res://Assets/UI/Minimap/avalon.png" id="minimap_texture"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_evening"]
 panorama = ExtResource("1_evening_sky")
@@ -56,18 +55,18 @@ colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
 gradient = SubResource("Gradient_white")
 width = 1
 
-[sub_resource type="Gradient" id="Gradient_flat_normal"]
-colors = PackedColorArray(0.5, 0.5, 1, 1, 0.5, 0.5, 1, 1)
-
-[sub_resource type="GradientTexture1D" id="Texture_flat_normal"]
-gradient = SubResource("Gradient_flat_normal")
-width = 1
-
 [sub_resource type="Gradient" id="Gradient_mid_height"]
 colors = PackedColorArray(0.5, 0.5, 0.5, 1, 0.5, 0.5, 0.5, 1)
 
 [sub_resource type="GradientTexture1D" id="Texture_mid_height"]
 gradient = SubResource("Gradient_mid_height")
+width = 1
+
+[sub_resource type="Gradient" id="Gradient_flat_normal"]
+colors = PackedColorArray(0.5, 0.5, 1, 1, 0.5, 0.5, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="Texture_flat_normal"]
+gradient = SubResource("Gradient_flat_normal")
 width = 1
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ng1ea"]
@@ -118,7 +117,7 @@ navigation_mesh = SubResource("NavigationMesh_ayvj0")
 mesh = SubResource("PlaneMesh_ground")
 skeleton = NodePath("../..")
 
-[node name="MinimapGuides" type="Node3D" parent="NavigationRegion3D/GroundMesh" node_paths=PackedStringArray("Ground")]
+[node name="MinimapGuides" type="Node3D" parent="NavigationRegion3D/GroundMesh" unique_id=1626827723 node_paths=PackedStringArray("Ground")]
 script = ExtResource("minimap_bounds")
 Ground = NodePath("..")
 Texture = ExtResource("minimap_texture")
@@ -131,7 +130,7 @@ transform = Transform3D(-0.2840153, 0, 0.95881975, 0, 1, 0, -0.95881975, 0, -0.2
 [node name="Turret2" parent="NavigationRegion3D/Team1" unique_id=531032508 instance=ExtResource("5_li7mh")]
 transform = Transform3D(-0.93214065, 0, 0.36209643, 0, 1, 0, -0.36209643, 0, -0.93214065, -40, 0, 30)
 
-[node name="Container" parent="NavigationRegion3D/Team1" unique_id=971075756 instance=ExtResource("6_ayvj0")]
+[node name="TeamBase" parent="NavigationRegion3D/Team1" unique_id=971075756 instance=ExtResource("6_ayvj0")]
 transform = Transform3D(-0.7965939, 0, 0.0737436, 0, 0.8, 0, -0.0737436, 0, -0.7965939, -40, 0, 40)
 
 [node name="Spawn" parent="NavigationRegion3D/Team1" unique_id=1750147463 instance=ExtResource("7_2wqcu")]
@@ -150,7 +149,7 @@ transform = Transform3D(0.31296495, 0, -0.94976467, 0, 1, 0, 0.94976467, 0, 0.31
 [node name="Turret2" parent="NavigationRegion3D/Team2" unique_id=823099813 instance=ExtResource("5_li7mh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, -30)
 
-[node name="Container" parent="NavigationRegion3D/Team2" unique_id=123894650 instance=ExtResource("6_ayvj0")]
+[node name="TeamBase" parent="NavigationRegion3D/Team2" unique_id=123894650 instance=ExtResource("6_ayvj0")]
 transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 40, 0, -40)
 
 [node name="Spawn" parent="NavigationRegion3D/Team2" unique_id=170271985 instance=ExtResource("7_2wqcu")]
@@ -169,7 +168,7 @@ transform = Transform3D(-0.990531, 0, -0.13728885, 0, 1, 0, 0.13728885, 0, -0.99
 [node name="Turret2" parent="NavigationRegion3D/Team3" unique_id=234931221 instance=ExtResource("5_li7mh")]
 transform = Transform3D(-0.07041801, 0, -0.9975176, 0, 1, 0, 0.9975176, 0, -0.07041801, 30, 0, 40)
 
-[node name="Container" parent="NavigationRegion3D/Team3" unique_id=212411324 instance=ExtResource("6_ayvj0")]
+[node name="TeamBase" parent="NavigationRegion3D/Team3" unique_id=212411324 instance=ExtResource("6_ayvj0")]
 transform = Transform3D(-0.059091814, 0, -0.7978146, 0, 0.8, 0, 0.7978146, 0, -0.059091814, 40, 0, 40)
 
 [node name="Spawn" parent="NavigationRegion3D/Team3" unique_id=500623652 instance=ExtResource("7_2wqcu")]
@@ -188,7 +187,7 @@ transform = Transform3D(0.3425941, 0, 0.9394835, 0, 1, 0, -0.9394835, 0, 0.34259
 [node name="Turret2" parent="NavigationRegion3D/Team4" unique_id=2145533211 instance=ExtResource("5_li7mh")]
 transform = Transform3D(0.9717801, 0, 0.23588847, 0, 1, 0, -0.23588847, 0, 0.9717801, -40, 0, -30)
 
-[node name="Container" parent="NavigationRegion3D/Team4" unique_id=1545334481 instance=ExtResource("6_ayvj0")]
+[node name="TeamBase" parent="NavigationRegion3D/Team4" unique_id=1545334481 instance=ExtResource("6_ayvj0")]
 transform = Transform3D(-0.0553177, 0, 0.79808515, 0, 0.8, 0, -0.79808515, 0, -0.0553177, -40, 0, -40)
 
 [node name="Spawn" parent="NavigationRegion3D/Team4" unique_id=1275283759 instance=ExtResource("7_2wqcu")]
@@ -931,8 +930,8 @@ transform = Transform3D(-1.3113416e-07, 0, -3, 0, 3, 0, 3, 0, -1.3113416e-07, 6.
 [node name="Bush40" parent="NavigationRegion3D/Bushes" unique_id=1639244831 instance=ExtResource("7_87yka")]
 transform = Transform3D(-1.3113416e-07, 0, -3, 0, 3, 0, 3, 0, -1.3113416e-07, 9.657535, -9.536743e-07, -27.928001)
 
-[node name="Fountain" parent="NavigationRegion3D" unique_id=73074752 instance=ExtResource("7_kuxid")]
-transform = Transform3D(200, 0, 0, 0, 200, 0, 0, 0, 200, 0, 0.1, 0)
+[node name="WaterOasis" parent="NavigationRegion3D" unique_id=73074752 instance=ExtResource("7_kuxid")]
+transform = Transform3D(90.574066, 0, -178.31523, 0, 200, 0, 178.31523, 0, 90.574066, 0, 0.1, 0)
 
 [node name="Gates" type="Node3D" parent="NavigationRegion3D" unique_id=1381230673]
 visible = false

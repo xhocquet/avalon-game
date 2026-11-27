@@ -4,9 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://bsdb5pil0xicl" path="res://Scenes/FX/SelectionIndicator.tscn" id="2_7uqqd"]
 [ext_resource type="Script" uid="uid://jt4rwdk0j6k6" path="res://Scripts/Editor/SimMarkerNode.cs" id="3_ehktp"]
 [ext_resource type="PackedScene" uid="uid://bxr3wurwhllji" path="res://Scenes/Objects/Tent.tscn" id="4_yumw0"]
-[ext_resource type="Script" uid="uid://dlfhfroalx5qf" path="res://Scripts/Entities/ContainerEntity.cs" id="5_entity"]
+[ext_resource type="Script" uid="uid://dlfhfroalx5qf" path="res://Scripts/Entities/TeamBaseEntity.cs" id="5_entity"]
 
-[node name="Container2" unique_id=216888927 groups=["units"] instance=ExtResource("1_4xxri")]
+[node name="TeamBase" unique_id=216888927 groups=["units"] instance=ExtResource("1_4xxri")]
 script = ExtResource("5_entity")
 
 [node name="tripo_node_1a1fc3ea-4a20-4987-8a39-fee792b04a50" parent="." index="0" unique_id=1057186293]

@@ -2,21 +2,21 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c05meh8cpqh78"
-path.s3tc="res://.godot/imported/abandoned_fountain_2.png-cbebb1b7f0fa4ef4380cf62509256e05.s3tc.ctex"
-path.etc2="res://.godot/imported/abandoned_fountain_2.png-cbebb1b7f0fa4ef4380cf62509256e05.etc2.ctex"
+uid="uid://b07d8k31u4s32"
+path.s3tc="res://.godot/imported/water-oasis_Water Oasis Base Color.jpg-3c10abbdd19c13a423561d7177373b76.s3tc.ctex"
+path.etc2="res://.godot/imported/water-oasis_Water Oasis Base Color.jpg-3c10abbdd19c13a423561d7177373b76.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "a5a0fb02a0796ac696325597e43659e5"
+"md5": "1c3cdcd4588af60269cb292bbac33f45"
 }
 
 [deps]
 
-source_file="res://Assets/Props/Fountain/abandoned_fountain_2.png"
-dest_files=["res://.godot/imported/abandoned_fountain_2.png-cbebb1b7f0fa4ef4380cf62509256e05.s3tc.ctex", "res://.godot/imported/abandoned_fountain_2.png-cbebb1b7f0fa4ef4380cf62509256e05.etc2.ctex"]
+source_file="res://Assets/Props/WaterOasis/water-oasis_Water Oasis Base Color.jpg"
+dest_files=["res://.godot/imported/water-oasis_Water Oasis Base Color.jpg-3c10abbdd19c13a423561d7177373b76.s3tc.ctex", "res://.godot/imported/water-oasis_Water Oasis Base Color.jpg-3c10abbdd19c13a423561d7177373b76.etc2.ctex"]
 
 [params]
 

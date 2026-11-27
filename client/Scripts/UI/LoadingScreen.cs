@@ -76,7 +76,7 @@ public partial class LoadingScreen : CanvasLayer {
         }
         previews.Add(GD.Load<PackedScene>(Scenes.Turret));
         previews.Add(GD.Load<PackedScene>(Scenes.Crystal));
-        previews.Add(GD.Load<PackedScene>(Scenes.Container));
+        previews.Add(GD.Load<PackedScene>(Scenes.TeamBase));
         await HoverOutlineRenderer.ForCamera(camera).PrewarmAsync(previews, fraction => SetProgress(95 + fraction * 4));
       }
       SetProgress(100);
@@ -124,7 +124,7 @@ public partial class LoadingScreen : CanvasLayer {
     }
     foreach (var path in SkillEffectCatalog.ScenePaths) Add(path);
     foreach (var path in HoverOutlineRenderer.PreloadPaths) Add(path);
-    Add(Scenes.Container);
+    Add(Scenes.TeamBase);
     Add(Scenes.Turret);
     Add(Scenes.Crystal);
     Add(Scenes.WaterBottle);

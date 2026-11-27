@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://c4um04dyla66r"]
+
+[ext_resource type="Script" uid="uid://cjj40prnipu4v" path="res://Scripts/Entities/StaticSelectableProp.cs" id="2_prop"]
+[ext_resource type="PackedScene" uid="uid://80mcbhomjk3l" path="res://Scenes/FX/HotSpring.tscn" id="3_mnioi"]
+[ext_resource type="PackedScene" uid="uid://c8kx0oasis001" path="res://Scenes/Objects/Oasis.tscn" id="4_bq713"]
+[ext_resource type="Texture2D" uid="uid://bpm7n3r6h0v3e" path="res://Assets/Portraits/Minimap/Fountain.webp" id="5_minimap"]
+[ext_resource type="PackedScene" path="res://Assets/Props/WaterOasis/water-oasis.glb" id="6_4j6g1"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_uu4dh"]
+radius = 0.015136719
+height = 0.05
+
+[node name="WaterOasis" type="Node3D" unique_id=73074752 groups=["minimap_entities"]]
+transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 0, 0, 0)
+script = ExtResource("2_prop")
+PropName = "Water Oasis"
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=2095786218]
+visible = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1961520711]
+transform = Transform3D(1, 0, 0, 0, -1, -1.509958e-07, 0, 1.509958e-07, -1, -8.206964e-05, 0.009933056, -0.00013286334)
+shape = SubResource("CapsuleShape3D_uu4dh")
+debug_color = Color(0.9411765, 0.18431373, 0.40784314, 0.8392157)
+
+[node name="PulsingWater" parent="." unique_id=1361180651 instance=ExtResource("3_mnioi")]
+transform = Transform3D(0.0011, 0, 0, 0, 0.005, 0, 0, 0, 0.0011, -9.312272e-05, 0.0041160956, 0.00025836795)
+visible = false
+skeleton = NodePath("../../..")
+
+[node name="Oasis" parent="." unique_id=475173050 instance=ExtResource("4_bq713")]
+transform = Transform3D(0.005, 0, 0, 0, 0.005, 0, 0, 0, 0.005, 0, -0.0005, -0.00017651558)
+
+[node name="NavObstacle" type="NavigationObstacle3D" parent="." unique_id=730747521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.01, 0)
+height = 0.05
+vertices = PackedVector3Array(0.016278816, 0, -0.006414858, 0.015685966, 0, 0.010222547, -0.0017978286, 0, 0.02500656, -0.023930805, 0, 0.009792351, -0.022459129, 0, -0.008273368, -0.011357536, 0, -0.025405988, -0.00013874531, 0, -0.02966946, 0.018048035, 0, -0.016304336)
+affect_navigation_mesh = true
+carve_navigation_mesh = true
+
+[node name="MinimapMarker" type="Sprite3D" parent="." unique_id=1916324338]
+layers = 2
+pixel_size = 7.72e-05
+billboard = 1
+no_depth_test = true
+texture = ExtResource("5_minimap")
+
+[node name="WaterOasis" parent="." unique_id=984464889 instance=ExtResource("6_4j6g1")]
+transform = Transform3D(0.001, 0, 0, 0, 0.001, 0, 0, 0, 0.001, 0, 0, 0)
