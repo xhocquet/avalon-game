@@ -13,7 +13,6 @@ internal static class Scenes {
   public const string CombatArena = "res://Scenes/Playgrounds/CombatArena.tscn";
   public const string TeamBase = "res://Scenes/Objects/TeamBase.tscn";
   public const string Turret = "res://Scenes/Objects/Turret2.tscn";
-  public const string Crystal = "res://Scenes/Objects/Crystal.tscn";
   public const string WaterResource = "res://Scenes/Objects/WaterResource.tscn";
   public const string Oasis = "res://Scenes/Objects/Oasis.tscn";
 }

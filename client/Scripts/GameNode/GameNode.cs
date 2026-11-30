@@ -32,6 +32,7 @@ public abstract partial class GameNode : Node {
   }
 
   protected void InitializeGameUI() {
+    using var timing = LoadingScreen.MeasureSetup("HUD bindings");
     Input = new InputCapture();
     DebugConsole = GetNodeOrNull<DebugConsole>("DebugConsole");
     GameUi = GetNode<GameUI>("GameUI");
@@ -59,7 +60,9 @@ public abstract partial class GameNode : Node {
 
   // Validate scene roots before adding them to the pool.
   protected bool TryPrewarm(IGodotEntityViewPool pool, PackedScene scene, int count, string label) {
+    using var timing = LoadingScreen.MeasurePool(label, scene?.ResourcePath ?? "", count);
     if (scene == null) {
+      timing?.Fail();
       LogViewSceneError($"[View] {label}: scene failed to load (null) — check the resource path.");
       return false;
     }
@@ -69,6 +72,7 @@ public abstract partial class GameNode : Node {
     probe.Free();
 
     if (!isViewNode) {
+      timing?.Fail();
       BrokenViewScenes.Add(scene);
       LogViewSceneError(
         $"[View] {label}: '{scene.ResourcePath}' root is not an EntityViewNode — attach the " +
@@ -142,6 +146,7 @@ public abstract partial class GameNode : Node {
   }
 
   protected Node InstantiateWorld() {
+    using var timing = LoadingScreen.MeasureSetup("World instantiation", GameType.WorldScenePath);
     var scene = GD.Load<PackedScene>(GameType.WorldScenePath);
     if (scene == null) {
       GD.PushError($"[GameNode] World scene not found: {GameType.WorldScenePath}");

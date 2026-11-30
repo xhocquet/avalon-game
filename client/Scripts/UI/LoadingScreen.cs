@@ -18,6 +18,7 @@ public partial class LoadingScreen : CanvasLayer {
     _bar = GetNode<ProgressBar>("%ProgressBar");
     _percentage = GetNode<Label>("%Percentage");
     _dismiss = GetNode<Button>("%Dismiss");
+    InitializeDiagnostics();
   }
 
   public static void Begin(Node source, GameTypeCatalog.GameTypeDef gameType, Action beforeSwitch = null,
@@ -35,17 +36,23 @@ public partial class LoadingScreen : CanvasLayer {
     var sourceProcessMode = source.ProcessMode;
     source.ProcessMode = ProcessModeEnum.Disabled;
     try {
+      GetNode<Label>("%Title").Text = $"Loading {gameType.Name}";
       await DrawFrame();
       var paths = ResourcePaths(gameType);
+      foreach (var path in paths) AddTask(0, System.IO.Path.GetFileNameWithoutExtension(path), path);
+      var stageStarted = Now;
       PackedScene target = null;
       for (var i = 0; i < paths.Count; i++) {
         var path = paths[i];
+        var task = _tasks[i];
+        StartTask(task);
         var error = ResourceLoader.LoadThreadedRequest(path);
         if (error != Error.Ok) throw new InvalidOperationException($"{path}: {error}");
         var progress = new Godot.Collections.Array();
         while (true) {
           var status = ResourceLoader.LoadThreadedGetStatus(path, progress);
           var fraction = progress.Count > 0 ? progress[0].AsDouble() : 0;
+          task.Detail = $"resource {i + 1}/{paths.Count} · {fraction:P0}";
           SetProgress(90.0 * (i + fraction) / paths.Count);
           if (status == ResourceLoader.ThreadLoadStatus.Loaded) break;
           if (status != ResourceLoader.ThreadLoadStatus.InProgress)
@@ -55,17 +62,25 @@ public partial class LoadingScreen : CanvasLayer {
         var resource = ResourceLoader.LoadThreadedGet(path);
         _resources.Add(resource); // Retain cached resources through scene initialization.
         if (path == gameType.GameScenePath) target = resource as PackedScene;
+        FinishTask(task);
         SetProgress(90.0 * (i + 1) / paths.Count);
         await ToSignal(tree, SceneTree.SignalName.ProcessFrame);
       }
+      FinishStage(0, stageStarted);
 
       if (target == null) throw new InvalidOperationException("Game scene did not load.");
+      var setup = AddTask(1, "Scene creation and initialization", gameType.GameScenePath);
+      StartTask(setup);
       SetProgress(95);
       await DrawFrame();
+      stageStarted = Now;
       beforeSwitch?.Invoke();
       var sceneError = tree.ChangeSceneToPacked(target);
       if (sceneError != Error.Ok) throw new InvalidOperationException($"Scene change: {sceneError}");
       await ToSignal(tree, SceneTree.SignalName.SceneChanged);
+      FinishTask(setup);
+      FinishStage(1, stageStarted);
+      FinishStage(2, Now, _tasks.Exists(task => task.Stage == 2) ? "done" : "skipped");
       await DrawFrame();
       var camera = tree.CurrentScene.GetViewport().GetCamera3D();
       if (camera != null) {
@@ -75,17 +90,52 @@ public partial class LoadingScreen : CanvasLayer {
           previews.Add(GD.Load<PackedScene>(faction.MinionScenePath));
         }
         previews.Add(GD.Load<PackedScene>(Scenes.Turret));
-        previews.Add(GD.Load<PackedScene>(Scenes.Crystal));
         previews.Add(GD.Load<PackedScene>(Scenes.TeamBase));
-        await HoverOutlineRenderer.ForCamera(camera).PrewarmAsync(previews, fraction => SetProgress(95 + fraction * 4));
+        var outlineTasks = new List<LoadTask>();
+        foreach (var preview in previews)
+          outlineTasks.Add(AddTask(3, System.IO.Path.GetFileNameWithoutExtension(preview.ResourcePath), preview.ResourcePath));
+        stageStarted = Now;
+        var warmed = false;
+        _currentBatchName = $"All {previews.Count} outline previews";
+        await HoverOutlineRenderer.ForCamera(camera).PrewarmAsync(previews,
+          fraction => SetProgress(95 + fraction * 4), (team, state) => {
+            if (!warmed) {
+              foreach (var task in outlineTasks) StartTask(task);
+              warmed = true;
+            }
+            var selection = state switch { 1 => "selected", 2 => "hovered", 3 => "selected + hovered", _ => "base material" };
+            foreach (var task in outlineTasks) {
+              task.Detail = $"batched · team {team} · {selection} · {team * 3 + state}/9";
+              UpdateTile(task);
+            }
+          });
+        _currentBatchName = null;
+        if (warmed) foreach (var task in outlineTasks) FinishTask(task);
+        else foreach (var task in outlineTasks) {
+          task.State = "skipped";
+          task.Detail = "outline rendering unavailable";
+        }
+        FinishStage(3, stageStarted, warmed ? "done" : "skipped");
       }
+      else _stageStates[3] = "skipped";
+      var firstFrame = AddTask(4, "Draw destination scene");
+      StartTask(firstFrame);
       SetProgress(100);
       await DrawFrame();
+      FinishTask(firstFrame);
+      FinishStage(4, firstFrame.Started);
+      PrintSummary();
       QueueFree();
     }
     catch (Exception error) {
       GD.PushError($"[LoadingScreen] {error}");
-      _percentage.Text = "Loading failed";
+      _failed = true;
+      foreach (var task in _tasks.FindAll(task => task.State == "running")) FinishTask(task, "failed");
+      _current.Text = "Loading failed · expand the timing log for details";
+      _resourcePath.Text = error.Message;
+      WriteLog(error.ToString());
+      SaveReport();
+      GetNode<Button>("%Details").ButtonPressed = true;
       _dismiss.Show();
       _dismiss.Pressed += () => {
         _active = null;
@@ -126,7 +176,6 @@ public partial class LoadingScreen : CanvasLayer {
     foreach (var path in HoverOutlineRenderer.PreloadPaths) Add(path);
     Add(Scenes.TeamBase);
     Add(Scenes.Turret);
-    Add(Scenes.Crystal);
     Add(Scenes.WaterResource);
     Add(Scenes.Oasis);
     Add(gameType.WorldScenePath);

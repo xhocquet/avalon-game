@@ -27,11 +27,13 @@ public partial class HoverOutlineRenderer : Node {
     return renderer;
   }
 
-  public Task PrewarmAsync(IReadOnlyList<PackedScene> scenes, Action<double> progress = null) {
-    return _prewarmTask ??= PrewarmScenes(scenes, progress);
+  public Task PrewarmAsync(IReadOnlyList<PackedScene> scenes, Action<double> progress = null,
+    Action<int, int> detail = null) {
+    return _prewarmTask ??= PrewarmScenes(scenes, progress, detail);
   }
 
-  private async Task PrewarmScenes(IReadOnlyList<PackedScene> scenes, Action<double> progress) {
+  private async Task PrewarmScenes(IReadOnlyList<PackedScene> scenes, Action<double> progress,
+    Action<int, int> detail) {
     if (_effect == null || DisplayServer.GetName() == "headless") return;
     var holder = new Node3D {
       Name = "OutlinePrewarm",
@@ -40,33 +42,56 @@ public partial class HoverOutlineRenderer : Node {
       ProcessMode = ProcessModeEnum.Disabled
     };
     _camera.AddChild(holder);
+    var previews = new List<(Node3D Node, List<MeshInstance3D> Meshes)>();
     try {
+      detail?.Invoke(0, 0);
+      var columns = Math.Max(1, (int)Math.Ceiling(Math.Sqrt(scenes.Count)));
+      var rows = (scenes.Count + columns - 1) / columns;
       for (var i = 0; i < scenes.Count; i++) {
         var preview = scenes[i].Instantiate<Node3D>();
         holder.AddChild(preview);
         var meshes = new List<MeshInstance3D>();
+        previews.Add((preview, meshes));
         HoverOutline.CollectMeshes(preview, meshes);
-        try {
+        PlacePrewarmPreview(holder, preview, meshes,
+          new Vector3((i % columns - (columns - 1) * 0.5f) * 8f,
+            (i / columns - (rows - 1) * 0.5f) * 8f, 0));
+      }
+      await DrawPrewarmFrame();
+      for (var team = 0; team < 3; team++) {
+        for (var state = 1; state <= 3; state++) {
+          detail?.Invoke(team, state);
+          foreach (var preview in previews)
+            SetTarget(preview.Node, preview.Meshes, team, (state & 1) != 0, (state & 2) != 0);
           await DrawPrewarmFrame();
-          for (var team = 0; team < 3; team++) {
-            for (var state = 1; state <= 3; state++) {
-              SetTarget(preview, meshes, team, (state & 1) != 0, (state & 2) != 0);
-              await DrawPrewarmFrame();
-              await DrawPrewarmFrame();
-              progress?.Invoke((i + (team * 3 + state) / 9.0) / scenes.Count);
-            }
-          }
-        }
-        finally {
-          HideTarget(preview);
-          preview.Free();
+          await DrawPrewarmFrame();
+          progress?.Invoke((team * 3 + state) / 9.0);
         }
       }
       IsPrewarmed = true;
     }
     finally {
+      foreach (var preview in previews) HideTarget(preview.Node);
       holder.Free();
     }
+  }
+
+  private static void PlacePrewarmPreview(Node3D holder, Node3D preview,
+    IReadOnlyList<MeshInstance3D> meshes, Vector3 position) {
+    preview.Position = Vector3.Zero;
+    var bounds = new Aabb();
+    var hasBounds = false;
+    var inverse = holder.GlobalTransform.AffineInverse();
+    foreach (var mesh in meshes) {
+      if (mesh.Mesh == null) continue;
+      var localBounds = (inverse * mesh.GlobalTransform) * mesh.GetAabb();
+      bounds = hasBounds ? bounds.Merge(localBounds) : localBounds;
+      hasBounds = true;
+    }
+    var size = Mathf.Max(bounds.Size.X, Mathf.Max(bounds.Size.Y, bounds.Size.Z));
+    var scale = size > 0 ? 6f / size : 1f;
+    preview.Scale *= scale;
+    preview.Position = position - bounds.GetCenter() * scale;
   }
 
   private async Task DrawPrewarmFrame() {
