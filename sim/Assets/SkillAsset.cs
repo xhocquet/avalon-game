@@ -145,6 +145,11 @@ public partial class SkillAsset : IDataAsset {
   [KlothoOrder(72)] public int DotMaxStacks = 1;
   [KlothoOrder(73)] public int DotOverflow = (int)BuffStackOverflow.Reject;
 
+  [KlothoOrder(74)] public int[] RequiredHeroLevels = [];
+
+  public int RequiredHeroLevelAtRank(int rank) =>
+    rank > 0 && rank <= RequiredHeroLevels.Length ? RequiredHeroLevels[rank - 1] : 1;
+
   public BuffApplicationPolicy BuffPolicy => new() {
     Identity = (BuffIdentity)BuffIdentityMode,
     Reapplication = (BuffReapplication)BuffReapply,

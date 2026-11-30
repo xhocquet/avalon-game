@@ -94,6 +94,8 @@
     "_Name": "Hairy Wizard - Bad Hair Day",
     "AreaRadius": 5.5,
     "AssetId": 503,
+    "MaxRank": 3,
+    "RequiredHeroLevels": [5, 10, 15],
     "ChargeDurationMs": 3000,
     "CooldownMs": 110000,
     "Description": "Your frustration about frizz and knots takes over. You lash out with all of your might, dealing 80 (+80 per rank) magic damage per second. After 3s, foes within your range are snared for 4s. CD: 110s",

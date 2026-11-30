@@ -10,8 +10,15 @@ namespace Meesles.Avalon.Sim;
 // Handles skill casts and upgrades after command validation
 public static class SkillsController {
   // Spends one skill point to raise a slot's rank
-  public static bool TryUpgrade(ref Frame frame, int playerId, int slot) {
-    var block = EvaluateUpgrade(ref frame, playerId, slot, out var heroEntity, out var heroAsset, out var skill);
+  public static bool TryUpgrade(ref Frame frame, int playerId, int slot) =>
+    TryUpgrade(ref frame, playerId, slot, false);
+
+  internal static bool TryUpgradeForDebug(ref Frame frame, int playerId, int slot) =>
+    TryUpgrade(ref frame, playerId, slot, true);
+
+  private static bool TryUpgrade(ref Frame frame, int playerId, int slot, bool ignoreLevelRequirement) {
+    var block = EvaluateUpgrade(ref frame, playerId, slot, out var heroEntity, out var heroAsset, out var skill,
+      ignoreLevelRequirement: ignoreLevelRequirement);
     if (block != SkillRejectReason.None) {
       Reject(ref frame, "Upgrade", playerId, slot, Describe(ref frame, block, heroEntity, slot, skill));
       return false;
@@ -124,7 +131,7 @@ public static class SkillsController {
 
   private static SkillRejectReason EvaluateUpgrade(ref Frame frame, int playerId, int slot,
     out EntityRef heroEntity, out HeroStatsAsset heroAsset, out SkillAsset skill,
-    int pendingPoints = 0, int pendingRanks = 0) {
+    int pendingPoints = 0, int pendingRanks = 0, bool ignoreLevelRequirement = false) {
     var block = Resolve(ref frame, playerId, slot, out heroEntity, out heroAsset, out skill);
     if (block != SkillRejectReason.None)
       return block;
@@ -133,7 +140,14 @@ public static class SkillsController {
     if (skills.SkillPoints - pendingPoints <= 0)
       return SkillRejectReason.NoSkillPoints;
 
-    return skills.GetRank(slot) + pendingRanks >= skill.MaxRank ? SkillRejectReason.AtMaxRank : SkillRejectReason.None;
+    var rank = skills.GetRank(slot) + pendingRanks;
+    if (rank >= skill.MaxRank)
+      return SkillRejectReason.AtMaxRank;
+
+    return !ignoreLevelRequirement &&
+           frame.GetReadOnly<Experience>(heroEntity).Level < skill.RequiredHeroLevelAtRank(rank + 1)
+      ? SkillRejectReason.HeroLevelTooLow
+      : SkillRejectReason.None;
   }
 
   // Resolves the player's hero, asset row, and slotted skill
@@ -178,6 +192,8 @@ public static class SkillsController {
       SkillRejectReason.SkillAssetMissing => $"skill_asset_missing skillId={skills.GetSkillAssetId(slot)}",
       SkillRejectReason.OnCooldown => $"on_cooldown remainingTicks={skills.GetCooldownRemainingTicks(slot)}",
       SkillRejectReason.NoSkillPoints => $"no_skill_points rank={skills.GetRank(slot)}",
+      SkillRejectReason.HeroLevelTooLow =>
+        $"hero_level_too_low required={skill.RequiredHeroLevelAtRank(skills.GetRank(slot) + 1)} level={frame.GetReadOnly<Experience>(heroEntity).Level}",
       SkillRejectReason.NotEnoughMana =>
         $"not_enough_mana cost={skill.ManaCostAtRank(skills.GetRank(slot))} have={frame.GetReadOnly<Health>(heroEntity).Mana}",
       _ => block.ToString()

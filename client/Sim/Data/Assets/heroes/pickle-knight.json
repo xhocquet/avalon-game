@@ -87,6 +87,8 @@
     "_Name": "Pickle Knight - Exploosion",
     "AreaRadius": 5.0,
     "AssetId": 519,
+    "MaxRank": 3,
+    "RequiredHeroLevels": [5, 10, 15],
     "CooldownMs": 100000,
     "Description": "Fully saturated, you launch pickle water around you. Allies get healed for 10% (+15%) of their total HP. Foes get silenced for 4s. CD: 100s",
     "HealPercent": 0.1,

@@ -125,6 +125,7 @@ public class MoltTests {
     harness.Tick(
       SimHarness.SelectFactionCommand(1, 0, AssetIds.FactionSnailheads),
       SimHarness.SelectFactionCommand(2, 0, AssetIds.FactionSnailheads));
+    harness.Frame.Get<Experience>(harness.FindHero(CasterPlayerId)).Level = 5;
     return harness;
   }
 

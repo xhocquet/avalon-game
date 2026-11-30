@@ -188,7 +188,7 @@ public class SkillBarController {
     cell.Button.TooltipText = BuildTooltip(slot, skillAssetId, asset);
   }
 
-  // Name, base cooldown, and authored blurb.
+  // Name, base cooldown, upgrade levels, and authored blurb.
   private string BuildTooltip(int slot, int skillAssetId, SkillAsset asset) {
     var name = _catalog != null && _catalog.TryResolve(skillAssetId, out var def)
       ? def.Name
@@ -198,7 +198,10 @@ public class SkillBarController {
     var description = asset.Description;
     var blurb = string.IsNullOrWhiteSpace(description) ? "" : $"\n\n{description.Trim()}";
     var cooldown = FormattableString.Invariant($"Cooldown: {asset.CooldownMs / 1000.0:0.##}s");
-    return $"{name}\n{cooldown}{blurb}";
+    var levels = asset.RequiredHeroLevels.Length > 0
+      ? $"\nRank unlock levels: {string.Join(" / ", asset.RequiredHeroLevels)}"
+      : "";
+    return $"{name}\n{cooldown}{levels}{blurb}";
   }
 
   // Replace skill placeholders while preserving the authored passive icon.
@@ -254,7 +257,7 @@ public class SkillBarController {
     icon.AddChild(blockStrip);
     icon.MoveChild(blockStrip, 2);
 
-    var upgradeHint = icon.GetNode<Panel>("UpgradeHint");
+    var upgradeHint = icon.GetNode<Control>("UpgradeHint");
     upgradeHint.Visible = false;
     var label = icon.GetNode<Label>("Number");
     icon.GetNode<Label>("Hotkey").Text = HotkeyLabels[slot];
@@ -288,11 +291,11 @@ public class SkillBarController {
     return label;
   }
 
-  private sealed class Cell(ColorRect fill, TextureRect icon, Label label, Button button, Panel upgradeHint,
+  private sealed class Cell(ColorRect fill, TextureRect icon, Label label, Button button, Control upgradeHint,
     Label blockStrip) {
     public readonly Button Button = button;
     public readonly Label Label = label;
-    public readonly Panel UpgradeHint = upgradeHint;
+    public readonly Control UpgradeHint = upgradeHint;
     private readonly ColorRect _fill = fill;
     private readonly TextureRect _icon = icon;
     private readonly Label _blockStrip = blockStrip;

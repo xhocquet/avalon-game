@@ -88,6 +88,8 @@
     "$type": "Meesles.Avalon.Sim.Assets.SkillAsset",
     "_Name": "Skinwalker - Desperation",
     "AssetId": 515,
+    "MaxRank": 3,
+    "RequiredHeroLevels": [5, 10, 15],
     "BuffDurationMs": 30000,
     "BuffStats": "AttackDamage pct 0.75 0.30; BonusAttackSpeed flat 0.30 0.10; MoveSpeed pct 0.20; Armor pct -0.20 -0.05; MagicResist pct -0.20 -0.05",
     "CooldownMs": 20000,

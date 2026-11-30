@@ -232,6 +232,7 @@ public class ChrysalisTests {
       SimHarness.SelectFactionCommand(1, 0, AssetIds.FactionCrystalWarriors),
       SimHarness.SelectFactionCommand(2, 0, AssetIds.FactionCrystalWarriors));
 
+    harness.Frame.Get<Experience>(harness.FindHero(CasterPlayerId)).Level = 5;
     return harness;
   }
 

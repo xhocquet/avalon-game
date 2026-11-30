@@ -87,6 +87,8 @@
     "_Name": "Crystal Giant - Chrysalis",
     "AreaRadius": 4.5,
     "AssetId": 511,
+    "MaxRank": 3,
+    "RequiredHeroLevels": [5, 10, 15],
     "BuffDurationMs": 3000,
     "BuffPercent": 1,
     "BuffPercentPerRank": 0.35,

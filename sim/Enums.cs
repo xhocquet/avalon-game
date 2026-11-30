@@ -122,7 +122,8 @@ public enum SkillRejectReason {
   NoStockpileCharges,
   NotEnoughMana,
   NoSkillPoints,
-  AtMaxRank
+  AtMaxRank,
+  HeroLevelTooLow
 }
 
 public enum MatchEndReason {

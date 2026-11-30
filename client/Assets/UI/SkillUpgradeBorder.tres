@@ -1,13 +1,13 @@
-[gd_resource type="StyleBoxFlat" format=3 uid="uid://c84cthq3xmk3m"]
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://c84cthq3xmk3m"]
+
+[ext_resource type="Shader" path="res://Assets/UI/SkillUpgradeBorder.gdshader" id="1_shader"]
 
 [resource]
-bg_color = Color(1, 0.94, 0.22, 0)
-draw_center = false
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(1, 0.94, 0.22, 0.9)
-border_blend = true
-shadow_color = Color(1, 0.94, 0.18, 0.75)
-shadow_size = 6
+shader = ExtResource("1_shader")
+shader_parameter/border_color = Color(0.95, 0.76, 0.075, 1)
+shader_parameter/border_width = 2.0
+shader_parameter/dash_length = 14.0
+shader_parameter/gap_length = 5.0
+shader_parameter/speed = 10.0
+shader_parameter/glow_width = 3.0
+shader_parameter/glow_strength = 0.35

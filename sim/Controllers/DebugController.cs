@@ -116,7 +116,7 @@ public static class DebugController {
 
       while (frame.GetReadOnly<Skills>(hero).GetRank(slot) < skill.MaxRank) {
         frame.Get<Skills>(hero).SkillPoints++;
-        if (!SkillsController.TryUpgrade(ref frame, playerId, slot))
+        if (!SkillsController.TryUpgradeForDebug(ref frame, playerId, slot))
           break;
 
         ranksGained++;

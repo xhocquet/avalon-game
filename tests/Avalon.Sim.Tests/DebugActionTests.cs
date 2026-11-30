@@ -73,6 +73,7 @@ public class DebugActionTests {
 
     var frame = harness.Frame;
     var hero = harness.FindHero(1);
+    frame.GetReadOnly<Experience>(hero).Level.Should().Be(1);
     ref readonly var skills = ref frame.GetReadOnly<Skills>(hero);
     for (var slot = 0; slot < Skills.MaxSlots; slot++) {
       if (!frame.AssetRegistry.TryGet<SkillAsset>(skills.GetSkillAssetId(slot), out var skill))

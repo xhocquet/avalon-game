@@ -158,6 +158,7 @@ public class ExploosionTests {
       SimHarness.SelectFactionCommand(1, 0, AssetIds.FactionPickleKnights),
       SimHarness.SelectFactionCommand(2, 0, AssetIds.FactionPickleKnights));
     DisableAutoAttacks(harness);
+    harness.Frame.Get<Experience>(harness.FindHero(CasterPlayerId)).Level = 5;
     return harness;
   }
 

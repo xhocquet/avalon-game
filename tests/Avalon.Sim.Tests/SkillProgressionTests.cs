@@ -127,6 +127,7 @@ public class SkillProgressionTests {
     var harness = SimHarness.CreateInitialized();
     var frame = harness.Frame;
     var hero = harness.FindHero(PlayerId);
+    frame.Get<Experience>(hero).Level = 5;
     var unitId = frame.GetReadOnly<UnitIdentity>(hero).UnitId;
     var expectedSkillId = frame.GetReadOnly<Skills>(hero).GetSkillAssetId((int)SkillSlot.Ultimate);
 
@@ -223,7 +224,11 @@ public class SkillProgressionTests {
 
         var skill = harness.AssetRegistry.Get<SkillAsset>(skillAssetId);
         skill.Should().NotBeNull($"skill {skillAssetId} must load from the .bytes");
-        skill.MaxRank.Should().Be(4);
+        skill.MaxRank.Should().Be(slot == (int)SkillSlot.Ultimate ? 3 : 4);
+        if (slot == (int)SkillSlot.Ultimate)
+          skill.RequiredHeroLevels.Should().Equal(5, 10, 15);
+        else
+          skill.RequiredHeroLevels.Should().BeEmpty();
         // Tuned per row as skills get bodies, so only the shape is checked here - a row with no
         // cooldown at all would be castable every tick.
         skill.CooldownMs.Should().BePositive();
@@ -248,6 +253,58 @@ public class SkillProgressionTests {
     }
 
     seen.Count.Should().Be(heroAssetIds.Length * Skills.MaxSlots);
+  }
+
+  [Theory]
+  [InlineData(1, 0, false)]
+  [InlineData(4, 0, false)]
+  [InlineData(5, 0, true)]
+  [InlineData(9, 1, false)]
+  [InlineData(10, 1, true)]
+  [InlineData(14, 2, false)]
+  [InlineData(15, 2, true)]
+  [InlineData(18, 3, false)]
+  public void UltimateUpgrade_EnforcesLevelAndRankLimits(int level, int rank, bool allowed) {
+    var harness = SimHarness.CreateInitialized();
+    var frame = harness.Frame;
+    var hero = harness.FindHero(PlayerId);
+    const int slot = (int)SkillSlot.Ultimate;
+    frame.Get<Experience>(hero).Level = level;
+    ref var skills = ref frame.Get<Skills>(hero);
+    skills.SkillPoints = 5;
+    for (var i = 0; i < rank; i++)
+      skills.TrySpendPoint(slot, 3);
+    var points = skills.SkillPoints;
+
+    SkillsController.CanUpgrade(ref frame, PlayerId, slot, 0, 0).Should().Be(allowed);
+    SkillsController.UpgradeBlock(ref frame, PlayerId, slot).Should().Be(allowed
+      ? SkillRejectReason.None
+      : rank == 3 ? SkillRejectReason.AtMaxRank : SkillRejectReason.HeroLevelTooLow);
+
+    harness.Tick(SimHarness.UpgradeSkillCommand(PlayerId, 0, slot));
+
+    frame = harness.Frame;
+    frame.GetReadOnly<Skills>(hero).GetRank(slot).Should().Be(rank + (allowed ? 1 : 0));
+    frame.GetReadOnly<Skills>(hero).SkillPoints.Should().Be(points - (allowed ? 1 : 0));
+  }
+
+  [Fact]
+  public void QueuedUltimateUpgrade_ChecksTheNextRanksLevelRequirement() {
+    var harness = SimHarness.CreateInitialized();
+    var frame = harness.Frame;
+    var hero = harness.FindHero(PlayerId);
+    const int slot = (int)SkillSlot.Ultimate;
+    frame.Get<Experience>(hero).Level = 5;
+    GrantPoints(ref frame, hero, 5);
+
+    SkillsController.CanUpgrade(ref frame, PlayerId, slot, 0, 0).Should().BeTrue();
+    SkillsController.UpgradeBlock(ref frame, PlayerId, slot, 1, 1)
+      .Should().Be(SkillRejectReason.HeroLevelTooLow);
+    frame.Get<Experience>(hero).Level = 10;
+    SkillsController.CanUpgrade(ref frame, PlayerId, slot, 1, 1).Should().BeTrue();
+    SkillsController.CanUpgrade(ref frame, PlayerId, slot, 5, 1).Should().BeFalse();
+    frame.GetReadOnly<Skills>(hero).GetRank(slot).Should().Be(0);
+    frame.GetReadOnly<Skills>(hero).SkillPoints.Should().Be(5);
   }
 
   internal static SkillAsset SkillInSlot(SimHarness harness, EntityRef hero, SkillSlot slot) {

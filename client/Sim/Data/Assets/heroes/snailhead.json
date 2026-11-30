@@ -88,6 +88,8 @@
 	"_Name": "Snailhead - Molt",
 	"AreaRadius": 5.5,
 	"AssetId": 507,
+	"MaxRank": 3,
+	"RequiredHeroLevels": [5, 10, 15],
 	"BuffDurationMs": 5000,
 	"BuffPercent": 0.2,
 	"BuffPercentPerRank": 0.1,

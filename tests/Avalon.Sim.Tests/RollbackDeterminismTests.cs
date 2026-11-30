@@ -252,8 +252,8 @@ public class RollbackDeterminismTests(ITestOutputHelper output) {
       "the warmup stream should have ranked Primary all the way up");
     skills.GetCooldownRemainingTicks((int)SkillSlot.Primary).Should().BeGreaterThan(0,
       "a cooldown must still be burning at the snapshot tick for the rollback to have to restore one");
-    skills.GetRank((int)SkillSlot.Ultimate).Should().Be(0,
-      "Ultimate is the slot the mispredicted branch touches, so it must be untouched here");
+    skills.GetRank((int)SkillSlot.Secondary).Should().Be(0,
+      "Secondary is the slot the mispredicted branch touches, so it must be untouched here");
   }
 
   // Stat state across a rollback boundary. Stats is a fixed buffer of raw FP64 values
@@ -543,15 +543,15 @@ public class RollbackDeterminismTests(ITestOutputHelper output) {
     return [];
   }
 
-  // The discarded branch: both players pour points into Ultimate and cast it, a slot the
+  // The discarded branch: both players pour points into Secondary and cast it, a slot the
   // authoritative stream never ranks at all. Its rank and cooldown are unambiguously state that only
   // ever existed on the branch being thrown away.
   private static ICommand[] MispredictedSkills(int tick) {
     return [
-      SimHarness.UpgradeSkillCommand(playerId: 1, tick, (int)SkillSlot.Ultimate),
-      SimHarness.CastSkillCommand(playerId: 1, tick, (int)SkillSlot.Ultimate),
-      SimHarness.UpgradeSkillCommand(playerId: 2, tick, (int)SkillSlot.Ultimate),
-      SimHarness.CastSkillCommand(playerId: 2, tick, (int)SkillSlot.Ultimate),
+      SimHarness.UpgradeSkillCommand(playerId: 1, tick, (int)SkillSlot.Secondary),
+      SimHarness.CastSkillCommand(playerId: 1, tick, (int)SkillSlot.Secondary),
+      SimHarness.UpgradeSkillCommand(playerId: 2, tick, (int)SkillSlot.Secondary),
+      SimHarness.CastSkillCommand(playerId: 2, tick, (int)SkillSlot.Secondary),
     ];
   }
 
