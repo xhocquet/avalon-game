@@ -9,7 +9,15 @@ using xpTURN.Klotho.Deterministic.Navigation;
 namespace Meesles.Avalon.Client.Scripts.Entities;
 
 public partial class MinionEntity : TeamEntityViewNode, IAttackableView {
-  protected override Texture2D MinimapIcon => null;
+  public override void _Ready() {
+    if (Godot.Engine.IsEditorHint()) return;
+    if (GetNodeOrNull<MinimapMarker>("MinimapMarker") == null)
+      AddChild(new MinimapMarker {
+        Name = "MinimapMarker",
+        Icon = new MinimapIconData { Style = MinimapIconData.IconStyle.Dot }
+      });
+    base._Ready();
+  }
 
   private const string UnitsGroup = "units";
   private const string AnimRun = "Run";

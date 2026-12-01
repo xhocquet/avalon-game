@@ -6,6 +6,13 @@
 [ext_resource type="PackedScene" uid="uid://bxr3wurwhllji" path="res://Scenes/Objects/Tent.tscn" id="4_yumw0"]
 [ext_resource type="Script" uid="uid://dlfhfroalx5qf" path="res://Scripts/Entities/TeamBaseEntity.cs" id="5_entity"]
 [ext_resource type="Texture2D" path="res://Assets/Portraits/Minimap/Base.webp" id="6_minimap"]
+[ext_resource type="PackedScene" uid="uid://bw6nrf2agdrdd" path="res://Scenes/UI/Icons/MinimapMarker.tscn" id="minimap_marker"]
+[ext_resource type="Script" path="res://Scripts/UI/MinimapIconData.cs" id="minimap_data"]
+
+[sub_resource type="Resource" id="MinimapIcon_structure"]
+script = ExtResource("minimap_data")
+Texture = ExtResource("6_minimap")
+WorldSize = Vector2(8.1, 8.25)
 
 [node name="TeamBase" unique_id=216888927 groups=["units"] instance=ExtResource("1_4xxri")]
 script = ExtResource("5_entity")
@@ -25,9 +32,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.736204, 0, -0.24494362)
 [node name="tent2" parent="." index="4" unique_id=197809293 instance=ExtResource("4_yumw0")]
 transform = Transform3D(0.37554497, 0, -0.9268041, 0, 1, 0, 0.9268041, 0, 0.37554497, 1.0476189, 0, 6.1003885)
 
-[node name="MinimapMarker" type="Sprite3D" parent="." index="5"]
-layers = 2
-pixel_size = 0.15
-billboard = 1
-no_depth_test = true
-texture = ExtResource("6_minimap")
+[node name="MinimapMarker" parent="." index="5" instance=ExtResource("minimap_marker")]
+Icon = SubResource("MinimapIcon_structure")

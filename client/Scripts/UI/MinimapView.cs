@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using Godot;
-using Meesles.Avalon.Client.Scripts.Entities;
 using Meesles.Avalon.Client.Scripts.View;
 
 namespace Meesles.Avalon.Client;
@@ -10,7 +9,7 @@ public partial class MinimapView : Control {
   [Export] public Texture2D PreviewTexture { get; set; } = GD.Load<Texture2D>("res://Assets/UI/Minimap/avalon.png");
   [Export] public float MinionDotDiameter { get; set; } = 4f;
   private MinimapBounds _bounds;
-  private readonly Dictionary<Node3D, Control> _icons = new();
+  private readonly Dictionary<MinimapMarker, Control> _icons = new();
   private readonly StyleBoxFlat _dotStyle = new() {
     BgColor = Colors.White,
     CornerRadiusTopLeft = 32,
@@ -18,7 +17,7 @@ public partial class MinimapView : Control {
     CornerRadiusBottomLeft = 32,
     CornerRadiusBottomRight = 32
   };
-  private readonly List<Node3D> _removed = new();
+  private readonly List<MinimapMarker> _removed = new();
   private Line2D _viewportFootprint;
   private MinimapPath _path;
   private ColorRect _fog;
@@ -54,55 +53,40 @@ public partial class MinimapView : Control {
       _viewportFootprint.Visible = false;
       return;
     }
-    foreach (var entity in GetTree().GetNodesInGroup("minimap_entities")) {
-      var marker = entity.GetNodeOrNull<Node3D>("MinimapMarker");
-      if (marker == null) continue;
+    foreach (MinimapMarker marker in GetTree().GetNodesInGroup(MinimapMarker.GroupName)) {
+      var data = marker.Icon;
+      if (data == null) continue;
       if (!_icons.TryGetValue(marker, out var icon)) {
-        if (entity is MinionEntity) {
+        if (data.Style == MinimapIconData.IconStyle.Dot) {
           var dot = new Panel();
           dot.AddThemeStyleboxOverride("panel", _dotStyle);
           icon = dot;
         }
         else {
           var texture = new TextureRect { ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize };
-          if (marker is MinimapHeroMarker hero) {
-            texture.Texture = hero.Portrait;
-            texture.Material = new ShaderMaterial { Shader = GD.Load<Shader>("res://Assets/FX/Shaders/MinimapPortrait.gdshader") };
-          }
-          else if (marker is Sprite3D sprite) {
-            texture.Texture = sprite.Texture;
-            texture.Material = new ShaderMaterial { Shader = GD.Load<Shader>("res://Assets/FX/Shaders/MinimapIconTint.gdshader") };
-          }
+          texture.Texture = data.Texture;
+          var shader = data.Style == MinimapIconData.IconStyle.Portrait ? "MinimapPortrait" : "MinimapIconTint";
+          texture.Material = new ShaderMaterial { Shader = GD.Load<Shader>($"res://Assets/FX/Shaders/{shader}.gdshader") };
           icon = texture;
         }
         icon.MouseFilter = MouseFilterEnum.Ignore;
-        icon.ZIndex = marker is MinimapHeroMarker ? 13 : 12;
+        icon.ZIndex = data.Style == MinimapIconData.IconStyle.Portrait ? 13 : 12;
         AddChild(icon);
         _icons.Add(marker, icon);
       }
       var uv = _bounds.WorldToUv(marker.GlobalPosition);
       icon.Visible = marker.IsVisibleInTree() && new Rect2(Vector2.Zero, Vector2.One).HasPoint(uv);
       if (!icon.Visible) continue;
-      if (entity is MinionEntity) {
+      if (data.Style == MinimapIconData.IconStyle.Dot) {
         icon.Size = Vector2.One * MinionDotDiameter;
-        icon.Modulate = ((Sprite3D)marker).Modulate;
+        icon.Modulate = marker.Tint;
         icon.Position = uv * Size - icon.Size / 2;
         continue;
       }
-      Vector2 worldSize;
-      if (marker is MinimapHeroMarker heroMarker) {
-        worldSize = ((QuadMesh)heroMarker.Mesh).Size;
-        ((ShaderMaterial)icon.Material).SetShaderParameter("team_color", heroMarker.TeamColor);
-        ((TextureRect)icon).Texture = heroMarker.Portrait;
-      }
-      else {
-        var sprite = (Sprite3D)marker;
-        var scale = sprite.GlobalBasis.Scale.Abs();
-        worldSize = sprite.Texture.GetSize() * sprite.PixelSize * new Vector2(scale.X, scale.Y);
-        ((ShaderMaterial)icon.Material).SetShaderParameter("team_color", sprite.Modulate);
-      }
+      ((ShaderMaterial)icon.Material).SetShaderParameter("team_color", marker.Tint);
+      ((TextureRect)icon).Texture = data.Texture;
       var groundSize = _bounds.Ground.GetAabb().Size * _bounds.Ground.GlobalBasis.Scale.Abs();
-      icon.Size = worldSize / new Vector2(groundSize.X, groundSize.Z) * Size;
+      icon.Size = marker.WorldSize / new Vector2(groundSize.X, groundSize.Z) * Size;
       icon.Position = uv * Size - icon.Size / 2;
     }
     _removed.Clear();

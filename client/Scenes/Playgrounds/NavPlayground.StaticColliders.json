@@ -1,2 +1,7 @@
 ﻿[
+  {"id":1,"isTrigger":true,"restitution":0,"friction":0,"shape":"Capsule","position":[-11.456522,1.2234674,-14.669315],"rotation":[0,0.45674083,0,0.8895998],"halfHeight":0.5500001,"radius":0.65},
+  {"id":2,"isTrigger":true,"restitution":0,"friction":0,"shape":"Capsule","position":[-12.279676,2.0334,-10.065875],"rotation":[0,0.7261969,0,0.6874868],"halfHeight":1,"radius":1},
+  {"id":3,"isTrigger":true,"restitution":0,"friction":0,"shape":"Capsule","position":[-11.466423,1.8441224,-12.31485],"rotation":[0,0.60876137,0,0.7933534],"halfHeight":0.95,"radius":0.8},
+  {"id":4,"isTrigger":true,"restitution":0,"friction":0,"shape":"Capsule","position":[-7.139937,1.3749833,-15.854283],"rotation":[0,-0.019520294,0,0.99980944],"halfHeight":0.6999999,"radius":0.5500001},
+  {"id":5,"isTrigger":true,"restitution":0,"friction":0,"shape":"Capsule","position":[-9.575623,1.6004717,-15.812639],"rotation":[0,0,0,1],"halfHeight":0.75,"radius":0.75}
 ]

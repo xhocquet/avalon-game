@@ -13,7 +13,7 @@ public partial class PickupCollectEffect : Node3D {
       var animation = template.GetNode<AnimationPlayer>("AnimationPlayer");
       animation.Play(animation.Autoplay);
       animation.Advance(0);
-      visual = template.GetNode<Node3D>("Spinner");
+      visual = template.GetNode<Node3D>("Visual");
       template.RemoveChild(visual);
       template.Free();
     }

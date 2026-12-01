@@ -3,21 +3,16 @@
 [ext_resource type="PackedScene" path="res://Scenes/Heroes/Presentation/PickleKnight.tscn" id="1_t3qpg"]
 [ext_resource type="PackedScene" uid="uid://bsdb5pil0xicl" path="res://Scenes/FX/SelectionIndicator.tscn" id="2_baqxp"]
 [ext_resource type="Script" uid="uid://cvasfy5yhl8gr" path="res://Scripts/Entities/HeroEntity.cs" id="2_hero"]
-[ext_resource type="Shader" uid="uid://dq0x5kj3xp5no" path="res://Assets/FX/Shaders/MinimapHeroMarker.gdshader" id="5_hi5ar"]
-[ext_resource type="PackedScene" uid="uid://bw6nrf2agdrdd" path="res://Scenes/UI/Icons/MinimapHeroMarker.tscn" id="20_minimap"]
+[ext_resource type="PackedScene" uid="uid://bw6nrf2agdrdd" path="res://Scenes/UI/Icons/MinimapMarker.tscn" id="20_minimap"]
 [ext_resource type="Texture2D" uid="uid://cbynewshg5k00" path="res://Assets/Portraits/Minimap/PickleKnight.webp" id="21_minimap_portrait"]
+[ext_resource type="Script" path="res://Scripts/UI/MinimapIconData.cs" id="minimap_data"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_rhlla"]
-resource_local_to_scene = true
-render_priority = 10
-shader = ExtResource("5_hi5ar")
-shader_parameter/portrait = ExtResource("21_minimap_portrait")
-shader_parameter/team_color = Color(0.14, 0.72, 1, 1)
-shader_parameter/portrait_radius = 0.35
-shader_parameter/border_width = 0.028
-shader_parameter/rim_width = 0.012
-shader_parameter/glow_width = 0.065
-shader_parameter/glow_opacity = 0.45
+[sub_resource type="Resource" id="MinimapIcon_portrait"]
+script = ExtResource("minimap_data")
+Style = 1
+Texture = ExtResource("21_minimap_portrait")
+WorldSize = Vector2(10, 10)
+ScaleWithOwner = false
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_selection"]
 radius = 0.8
@@ -39,8 +34,7 @@ autoplay = &""
 transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 0, 0.04, 0)
 
 [node name="MinimapMarker" parent="." index="3" unique_id=490523254 instance=ExtResource("20_minimap")]
-material_override = SubResource("ShaderMaterial_rhlla")
-Portrait = ExtResource("21_minimap_portrait")
+Icon = SubResource("MinimapIcon_portrait")
 
 [node name="SelectionPickArea" type="Area3D" parent="."]
 position = Vector3(0, 1.75, 0)

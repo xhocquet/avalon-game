@@ -4,13 +4,20 @@
 [ext_resource type="PackedScene" uid="uid://80mcbhomjk3l" path="res://Scenes/FX/HotSpring.tscn" id="3_mnioi"]
 [ext_resource type="PackedScene" uid="uid://c8kx0oasis001" path="res://Scenes/Objects/Oasis.tscn" id="4_bq713"]
 [ext_resource type="Texture2D" uid="uid://bpm7n3r6h0v3e" path="res://Assets/Portraits/Minimap/Fountain.webp" id="5_minimap"]
-[ext_resource type="PackedScene" path="res://Assets/Props/WaterOasis/water-oasis.glb" id="6_4j6g1"]
+[ext_resource type="PackedScene" uid="uid://dcsbhqpt3ykp3" path="res://Assets/Props/WaterOasis/water-oasis.glb" id="6_4j6g1"]
+[ext_resource type="Script" uid="uid://dmo2x1lagcuhy" path="res://Scripts/UI/MinimapIconData.cs" id="minimap_data"]
+[ext_resource type="PackedScene" uid="uid://bw6nrf2agdrdd" path="res://Scenes/UI/Icons/MinimapMarker.tscn" id="minimap_marker"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_uu4dh"]
 radius = 0.015136719
 height = 0.05
 
-[node name="WaterOasis" type="Node3D" unique_id=73074752 groups=["minimap_entities"]]
+[sub_resource type="Resource" id="MinimapIcon_structure"]
+script = ExtResource("minimap_data")
+Texture = ExtResource("5_minimap")
+WorldSize = Vector2(0.0372104, 0.0498712)
+
+[node name="WaterOasis" type="Node3D" unique_id=73074752]
 transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 0, 0, 0)
 script = ExtResource("2_prop")
 PropName = "Water Oasis"
@@ -32,18 +39,13 @@ skeleton = NodePath("../../..")
 transform = Transform3D(0.005, 0, 0, 0, 0.005, 0, 0, 0, 0.005, 0, -0.0005, -0.00017651558)
 
 [node name="NavObstacle" type="NavigationObstacle3D" parent="." unique_id=730747521]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.01, 0)
-height = 0.05
-vertices = PackedVector3Array(0.016278816, 0, -0.006414858, 0.015685966, 0, 0.010222547, -0.0017978286, 0, 0.02500656, -0.023930805, 0, 0.009792351, -0.022459129, 0, -0.008273368, -0.011357536, 0, -0.025405988, -0.00013874531, 0, -0.02966946, 0.018048035, 0, -0.016304336)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9576163e-05, -0.01, 0.0007703053)
+vertices = PackedVector3Array(0.018116692, 0, -0.011112691, 0.01605234, 0, -0.0020295584, 0.020034652, 0, 0.0068846974, 0.016282577, 0, 0.014778212, 0.0021946095, 0, 0.024122993, -0.0038228654, 0, 0.023308866, -0.009132402, 0, 0.024193788, -0.021379733, 0, 0.014105667, -0.022248575, 0, 0.010666796, -0.027381552, 0, 0.0025945846, -0.017968122, 0, -0.012516449, -0.019165445, 0, -0.017058015, -0.013261408, 0, -0.024985112, -0.010784189, 0, -0.025521845, -0.004260847, 0, -0.029774403, 0.014689873, 0, -0.018007614)
 affect_navigation_mesh = true
 carve_navigation_mesh = true
 
-[node name="MinimapMarker" type="Sprite3D" parent="." unique_id=1916324338]
-layers = 2
-pixel_size = 7.72e-05
-billboard = 1
-no_depth_test = true
-texture = ExtResource("5_minimap")
+[node name="MinimapMarker" parent="." unique_id=1916324338 instance=ExtResource("minimap_marker")]
+Icon = SubResource("MinimapIcon_structure")
 
 [node name="WaterOasis" parent="." unique_id=984464889 instance=ExtResource("6_4j6g1")]
 transform = Transform3D(0.001, 0, 0, 0, 0.001, 0, 0, 0, 0.001, 0, 0, 0)

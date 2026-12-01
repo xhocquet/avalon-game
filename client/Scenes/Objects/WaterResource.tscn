@@ -9,10 +9,6 @@
 [ext_resource type="Texture2D" uid="uid://bkmq2y8jopccn" path="res://Assets/FX/Explosion/GreenEdit.png" id="6_vsejn"]
 [ext_resource type="Texture2D" uid="uid://drh2njt5ep8pl" path="res://Assets/FX/Explosion/RedEdit.png" id="7_nsepp"]
 
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_lwrxv"]
-height = 1.2722168
-radius = 0.22216797
-
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_pil"]
 noise_type = 2
 frequency = 0.05
@@ -38,6 +34,10 @@ shader_parameter/noise_texture = SubResource("NoiseTexture2D_pil")
 material = SubResource("ShaderMaterial_pil")
 size = Vector2(0.8, 0.8)
 
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_lwrxv"]
+height = 1.2722168
+radius = 0.22216797
+
 [sub_resource type="Animation" id="Animation_t8004"]
 resource_name = "bottle_spin"
 length = 2.0
@@ -45,10 +45,10 @@ loop_mode = 1
 tracks/0/type = "rotation_3d"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Spinner")
+tracks/0/path = NodePath("Visual/Spinner")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
-tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, -0.23193465, 0.97273135, 0.06666667, 1, -0.024243811, 0.10167808, -0.23066409, 0.96740264, 0.13333334, 1, -0.048222, 0.20224217, -0.22686633, 0.95147485, 0.2, 1, -0.07167186, 0.30059043, -0.22058296, 0.9251225, 0.26666668, 1, -0.094336465, 0.39564538, -0.21188286, 0.8886343, 0.33333334, 1, -0.1159675, 0.4863655, -0.20086129, 0.84241, 0.4, 1, -0.13632797, 0.5717569, -0.18763907, 0.7869562, 0.46666667, 1, -0.1551948, 0.6508841, -0.17236103, 0.72288024, 0.53333336, 1, -0.1723613, 0.72288007, -0.15519457, 0.6508843, 0.6, 1, -0.18763937, 0.78695595, -0.13632776, 0.57175714, 0.6666667, 1, -0.2008616, 0.8424098, -0.115967326, 0.48636568, 0.73333335, 1, -0.21188317, 0.888634, -0.09433632, 0.39564547, 0.8, 1, -0.22058329, 0.9251222, -0.07167175, 0.3005905, 0.8666667, 1, -0.22686666, 0.9514745, -0.048221923, 0.20224221, 0.93333334, 1, -0.23066443, 0.9674023, -0.024243772, 0.10167811, 1, 1, -0.23193498, 0.97273093, -3.7919888e-17, 1.5903558e-16, 1.0666667, 1, -0.23081814, 0.9680471, 0.022733575, -0.09534436, 1.1333333, 1, -0.22747837, 0.9540403, 0.04524821, -0.18977049, 1.2, 1, -0.22194788, 0.9308456, 0.06732708, -0.28236902, 1.2666667, 1, -0.21427989, 0.8986864, 0.08875756, -0.3722482, 1.3333334, 1, -0.20454827, 0.85787237, 0.10933325, -0.4585424, 1.4, 1, -0.19284675, 0.80879647, 0.12885599, -0.54042053, 1.4666667, 1, -0.17928801, 0.7519315, 0.14713779, -0.6170942, 1.5333333, 1, 0.16400263, -0.687825, -0.16400258, 0.68782496, 1.6, 1, 0.14460894, -0.60648817, -0.18133382, 0.76051205, 1.6666666, 1, 0.12339672, -0.51752436, -0.1963847, 0.8236352, 1.7333333, 1, 0.10063271, -0.42205235, -0.20896593, 0.8764007, 1.8, 1, 0.07660319, -0.32127285, -0.21891926, 0.91814494, 1.8666667, 1, 0.051610332, -0.2164531, -0.22611958, 0.94834304, 1.9333333, 1, 0.025968451, -0.108911365, -0.23047632, 0.9666151, 2, 1, 0, 0, -0.23193465, 0.97273135)
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.06666667, 1, 0, 0.104528428, 0, 0.994521899, 0.13333334, 1, 0, 0.207911639, 0, 0.978147612, 0.2, 1, 0, 0.309016909, 0, 0.951056544, 0.26666668, 1, 0, 0.406736556, 0, 0.913545496, 0.33333334, 1, 0, 0.499999892, 0, 0.866025466, 0.4, 1, 0, 0.587785086, 0, 0.809017115, 0.46666667, 1, 0, 0.669130498, 0, 0.743144923, 0.53333336, 1, 0, 0.743144743, 0, 0.669130698, 0.6, 1, 0, 0.809016909, 0, 0.58778537, 0.6666667, 1, 0, 0.866025335, 0, 0.50000012, 0.73333335, 1, 0, 0.913545411, 0, 0.406736748, 0.8, 1, 0, 0.951056493, 0, 0.309017065, 0.8666667, 1, 0, 0.978147588, 0, 0.207911752, 0.93333334, 1, 0, 0.994521892, 0, 0.104528495, 1, 1, 0, 1, 0, 1.63493907e-16, 1.0666667, 1, 0, 0.995184722, 0, -0.0980171837, 1.1333333, 1, 0, 0.980785266, 0, -0.195090397, 1.2, 1, 0, 0.956940309, 0, -0.290284766, 1.2666667, 1, 0, 0.923879494, 0, -0.382683524, 1.3333334, 1, 0, 0.881921237, 0, -0.471396789, 1.4, 1, 0, 0.831469609, 0, -0.555570238, 1.4666667, 1, 0, 0.773010471, 0, -0.634393263, 1.5333333, 1, 0, -0.707106802, 0, 0.707106761, 1.6, 1, 0, -0.623489832, 0, 0.781831458, 1.6666666, 1, 0, -0.532032123, 0, 0.84672417, 1.7333333, 1, 0, -0.433883753, 0, 0.900968861, 1.8, 1, 0, -0.330279099, 0, 0.943883317, 1.8666667, 1, 0, -0.222520924, 0, 0.974927914, 1.9333333, 1, 0, -0.111964476, 0, 0.99371221, 2, 1, 0, 0, 0, 1)
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_vsejn"]
 _data = {
@@ -58,10 +58,25 @@ _data = {
 [node name="WaterResource" type="Node3D" unique_id=1051827350]
 script = ExtResource("1_pickup")
 
-[node name="Spinner" type="Node3D" parent="." unique_id=1590330235]
+[node name="Visual" type="Node3D" parent="."]
+position = Vector3(0, 0.44404328, 0)
 
-[node name="Model" parent="Spinner" unique_id=944152146 instance=ExtResource("2_lwrxv")]
-transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0.44404328, 0)
+[node name="Spinner" type="Node3D" parent="Visual" unique_id=1590330235]
+
+[node name="Tilt" type="Node3D" parent="Visual/Spinner"]
+rotation = Vector3(0, 0, -0.468132203)
+
+[node name="Model" parent="Visual/Spinner/Tilt" unique_id=944152146 instance=ExtResource("2_lwrxv")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
+
+[node name="WaterExplosion" type="GPUParticles3D" parent="Visual/Spinner/Tilt" unique_id=363630479]
+transform = Transform3D(1.0000004, 0, 0, 0, 1.0000004, 0, 0, 0, 1, 0, 0.34435892, 0)
+amount = 10
+lifetime = 1.2
+speed_scale = 0.8
+local_coords = true
+process_material = ExtResource("4_t8004")
+draw_pass_1 = SubResource("QuadMesh_pil")
 
 [node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=1498826566]
 
@@ -73,15 +88,6 @@ shape = SubResource("CylinderShape3D_lwrxv")
 script = ExtResource("3_jjo26")
 MarkerType = 5
 Value = 10
-
-[node name="WaterExplosion" type="GPUParticles3D" parent="Spinner" unique_id=363630479]
-transform = Transform3D(1.0000004, 0, 0, 0, 1.0000004, 0, 0, 0, 1, 0, 0.7884022, 0)
-amount = 10
-lifetime = 1.2
-speed_scale = 0.8
-local_coords = true
-process_material = ExtResource("4_t8004")
-draw_pass_1 = SubResource("QuadMesh_pil")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1827328500]
 libraries/ = SubResource("AnimationLibrary_vsejn")

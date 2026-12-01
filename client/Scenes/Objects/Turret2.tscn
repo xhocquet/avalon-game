@@ -7,6 +7,13 @@
 [ext_resource type="Shader" uid="uid://1vr58k1171gu" path="res://Assets/FX/Shaders/CircleLoading.gdshader" id="5_loading"]
 [ext_resource type="PackedScene" path="res://Scenes/FX/TurretArrowVolley.tscn" id="6_volley"]
 [ext_resource type="Texture2D" path="res://Assets/Portraits/Minimap/Turret.webp" id="7_minimap"]
+[ext_resource type="PackedScene" uid="uid://bw6nrf2agdrdd" path="res://Scenes/UI/Icons/MinimapMarker.tscn" id="minimap_marker"]
+[ext_resource type="Script" path="res://Scripts/UI/MinimapIconData.cs" id="minimap_data"]
+
+[sub_resource type="Resource" id="MinimapIcon_structure"]
+script = ExtResource("minimap_data")
+Texture = ExtResource("7_minimap")
+WorldSize = Vector2(6.589625, 9.37125)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_loading"]
 render_priority = 0
@@ -52,9 +59,5 @@ position = Vector3(0, 3.7, 0.8)
 [node name="West" type="Marker3D" parent="ArrowLaunchPoints"]
 position = Vector3(-0.8, 3.85, 0)
 
-[node name="MinimapMarker" type="Sprite3D" parent="." index="5"]
-layers = 2
-pixel_size = 0.014875
-billboard = 1
-no_depth_test = true
-texture = ExtResource("7_minimap")
+[node name="MinimapMarker" parent="." index="5" instance=ExtResource("minimap_marker")]
+Icon = SubResource("MinimapIcon_structure")

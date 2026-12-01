@@ -144,7 +144,7 @@ public class VfxManager {
     Node3D source = null;
     foreach (var child in _view.GetChildren()) {
       if (child is not PickupEntity pickup || pickup.GlobalPosition.DistanceSquaredTo(position) > 0.01f) continue;
-      source = pickup.GetNode<Node3D>("Spinner");
+      source = pickup.GetNode<Node3D>("Visual");
       break;
     }
     var effect = new PickupCollectEffect();

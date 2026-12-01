@@ -49,7 +49,7 @@ internal sealed class HoverOutline {
 
   internal static void CollectMeshes(Node node, List<MeshInstance3D> meshes) {
     if (node is SelectionIndicator or GpuParticles3D or CpuParticles3D ||
-        node.Name == "MinimapMarker" || node.Name == "SelectionPickArea" ||
+        node.Name == "SelectionPickArea" ||
         node.IsInGroup("hover_outline_exclude")) return;
 
     if (node is MeshInstance3D mesh) meshes.Add(mesh);

@@ -77,7 +77,7 @@ internal static class EntityViewPhysics {
     area.InputRayPickable = false;
   }
 
-  // Model bounds only; minimap markers and selection decals have separate scales.
+  // Model bounds only; selection decals have separate scales.
   private static bool TryGetLocalAabb(Node3D root, out Aabb aabb) {
     aabb = default;
     var rootInverse = root.GlobalTransform.AffineInverse();
@@ -87,7 +87,7 @@ internal static class EntityViewPhysics {
   }
 
   private static void CollectLocalAabb(Node node, Transform3D rootInverse, ref Aabb aabb, ref bool has) {
-    if (node is SelectionIndicator or GpuParticles3D or CpuParticles3D || node.Name == "MinimapMarker")
+    if (node is SelectionIndicator or GpuParticles3D or CpuParticles3D)
       return;
 
     if (node is MeshInstance3D visual && visual.Visible) {
