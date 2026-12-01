@@ -1,0 +1,114 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/FX/TurretDamageFire.gd" id="controller"]
+[ext_resource type="PackedScene" path="res://addons/pyrolux_fx/presets/3d/fire_campfire.tscn" id="fire"]
+
+[node name="TurretDamageFire" type="Node3D"]
+script = ExtResource("controller")
+
+
+[node name="North" parent="." instance=ExtResource("fire")]
+position = Vector3(0, 3.3, -0.8)
+autoplay = false
+preview_in_editor = false
+amount = 0.0
+fade_time = 1.2
+size = Vector3(0.22, 0.1, 0.22)
+flame_height = 0.45
+flame_width = 0.38
+tongues = 5
+puffs = 16
+embers = 8
+ember_height = 2.6
+smoke = 8
+smoke_height = 3.5
+smoke_opacity = 0.5
+light_enabled = false
+light_energy = 3.0
+light_range = 8.0
+
+
+[node name="East" parent="." instance=ExtResource("fire")]
+position = Vector3(0.8, 3.3, 0)
+autoplay = false
+preview_in_editor = false
+amount = 0.0
+fade_time = 1.2
+size = Vector3(0.22, 0.1, 0.22)
+flame_height = 0.45
+flame_width = 0.38
+tongues = 5
+puffs = 16
+embers = 8
+ember_height = 2.6
+smoke = 8
+smoke_height = 3.5
+smoke_opacity = 0.5
+light_enabled = false
+light_energy = 3.0
+light_range = 8.0
+
+
+[node name="South" parent="." instance=ExtResource("fire")]
+position = Vector3(0, 3.3, 0.8)
+autoplay = false
+preview_in_editor = false
+amount = 0.0
+fade_time = 1.2
+size = Vector3(0.22, 0.1, 0.22)
+flame_height = 0.45
+flame_width = 0.38
+tongues = 5
+puffs = 16
+embers = 8
+ember_height = 2.6
+smoke = 8
+smoke_height = 3.5
+smoke_opacity = 0.5
+light_enabled = false
+light_energy = 3.0
+light_range = 8.0
+
+
+[node name="West" parent="." instance=ExtResource("fire")]
+position = Vector3(-0.8, 3.3, 0)
+autoplay = false
+preview_in_editor = false
+amount = 0.0
+fade_time = 1.2
+size = Vector3(0.22, 0.1, 0.22)
+flame_height = 0.45
+flame_width = 0.38
+tongues = 5
+puffs = 16
+embers = 8
+ember_height = 2.6
+smoke = 8
+smoke_height = 3.5
+smoke_opacity = 0.5
+light_enabled = false
+light_energy = 3.0
+light_range = 8.0
+
+
+[node name="Roof" parent="." instance=ExtResource("fire")]
+position = Vector3(0, 4.3, 0)
+autoplay = false
+preview_in_editor = false
+amount = 0.0
+fade_time = 1.2
+size = Vector3(0.22, 0.1, 0.22)
+flame_height = 0.45
+flame_width = 0.38
+tongues = 5
+puffs = 16
+embers = 8
+ember_height = 2.6
+smoke = 8
+smoke_height = 3.5
+smoke_opacity = 0.5
+light_enabled = true
+light_energy = 3.0
+light_range = 8.0
+
+

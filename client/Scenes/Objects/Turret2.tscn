@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://bw6nrf2agdrdd" path="res://Scenes/UI/Icons/MinimapMarker.tscn" id="minimap_marker"]
 [ext_resource type="Script" path="res://Scripts/UI/MinimapIconData.cs" id="minimap_data"]
 [ext_resource type="PackedScene" path="res://Scenes/FX/StructureTargetLine.tscn" id="target_line"]
+[ext_resource type="PackedScene" path="res://Scenes/FX/TurretDamageFire.tscn" id="damage_fire"]
 
 [sub_resource type="Resource" id="MinimapIcon_structure"]
 script = ExtResource("minimap_data")
@@ -64,3 +65,5 @@ position = Vector3(-0.8, 3.85, 0)
 Icon = SubResource("MinimapIcon_structure")
 
 [node name="StructureTargetLine" parent="." index="6" instance=ExtResource("target_line")]
+
+[node name="DamageFire" parent="." index="7" instance=ExtResource("damage_fire")]

@@ -74,6 +74,7 @@
 [ext_resource type="PackedScene" path="res://addons/pyrolux_fx/presets/3d/fire_campfire.tscn" id="pyrolux_campfire"]
 [ext_resource type="PackedScene" path="res://addons/pyrolux_fx/presets/3d/fire_torch.tscn" id="pyrolux_torch"]
 [ext_resource type="PackedScene" path="res://addons/pyrolux_fx/presets/3d/explosion_grenade.tscn" id="pyrolux_grenade"]
+[ext_resource type="PackedScene" path="res://Scenes/FX/TurretDeath.tscn" id="turret_death"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_qnf5a"]
 panorama = ExtResource("2_cap0c")
@@ -554,5 +555,9 @@ position = Vector3(6, 0, 0)
 [node name="ReplayTimer" type="Timer" parent="PyroluxShowcase"]
 wait_time = 6.0
 autostart = true
+
+[node name="TurretDeathPreview" parent="." instance=ExtResource("turret_death")]
+position = Vector3(-20, 0, -12)
+loop_preview = true
 
 [connection signal="timeout" from="PyroluxShowcase/ReplayTimer" to="PyroluxShowcase/Grenade" method="trigger"]

@@ -24,6 +24,19 @@ public partial class TurretEntity : TeamEntityViewNode, IAttackableView, INamedV
   private ShaderMaterial _loadingIndicatorMaterial;
   private TurretArrowVolley _arrowVolley;
   private Basis _authoredBasis;
+  private Node3D _damageFire;
+  private int _damageStage = -1;
+
+  public override void _Ready() {
+    base._Ready();
+    _damageFire = GetNodeOrNull<Node3D>("DamageFire");
+  }
+
+  private void SetDamageStage(int stage) {
+    if (_damageStage == stage) return;
+    _damageStage = stage;
+    _damageFire?.Call("set_damage_stage", stage);
+  }
 
   public bool OnAttackWindupVfx(Vector3 targetPosition, float windupSeconds) {
     return PlayArrowVolley(targetPosition, windupSeconds, null);
@@ -69,6 +82,7 @@ public partial class TurretEntity : TeamEntityViewNode, IAttackableView, INamedV
   }
 
   public override void OnActivate(FrameRef frame) {
+    SetDamageStage(0);
     _authoredBasis = Basis;
     AddToGroup(UnitsGroup);
 
@@ -80,6 +94,7 @@ public partial class TurretEntity : TeamEntityViewNode, IAttackableView, INamedV
   }
 
   public override void OnDeactivate() {
+    SetDamageStage(0);
     OnAttackCanceledVfx();
     RemoveFromGroup(UnitsGroup);
     ClearTeam();
@@ -90,9 +105,18 @@ public partial class TurretEntity : TeamEntityViewNode, IAttackableView, INamedV
   }
 
   public override void OnUpdateView() {
-    if (_loadingIndicator == null || Engine == null) return;
+    if (Engine == null) return;
 
     var frame = Engine.PredictedFrame.Frame;
+    if (frame != null && frame.Has<Health>(EntityRef) && frame.Has<Stats>(EntityRef)) {
+      ref readonly var health = ref frame.GetReadOnly<Health>(EntityRef);
+      var maxHealth = frame.GetReadOnly<Stats>(EntityRef).MaxHealth.ToFloat();
+      var ratio = maxHealth > 0f ? health.Current.ToFloat() / maxHealth : 1f;
+      SetDamageStage(health.IsAlive && ratio <= 0.25f ? 2 : health.IsAlive && ratio <= 0.5f ? 1 : 0);
+    }
+    else SetDamageStage(0);
+
+    if (_loadingIndicator == null) return;
     if (frame == null || !frame.Has<Combat>(EntityRef)) {
       _loadingIndicator.Visible = false;
       return;

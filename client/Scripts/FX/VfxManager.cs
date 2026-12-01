@@ -14,7 +14,6 @@ namespace Meesles.Avalon.Client.Scripts.View;
 
 public class VfxManager {
   private const string ExplosionScenePath = "res://Scenes/FX/BotwExplosionMega.tscn";
-  private const string TurretScenePath = Scenes.Turret;
   private const string TeamBaseScenePath = Scenes.TeamBase;
 
   // How long the red death silhouette lingers before it has fully faded out.
@@ -26,7 +25,7 @@ public class VfxManager {
   private static readonly string[] NonBodyNodes = { "LoadingIndicator", "SelectionIndicator", "StructureTargetLine" };
 
   private static PackedScene _explosionScene;
-  private static PackedScene _turretScene;
+  private TurretDeathPool _turretDeaths;
   private static PackedScene _teamBaseScene;
 
   private readonly SkillCatalog _skills = SkillCatalog.CreateDefault();
@@ -50,6 +49,7 @@ public class VfxManager {
     Detach();
     _view = view;
     _engine = engine;
+    _turretDeaths = new TurretDeathPool(view.GetParent(), engine.VerifiedFrame.Frame ?? engine.PredictedFrame.Frame);
     _rewardSub = events.OnConfirmed<RewardGainedEvent>(HandleReward);
     _pickupCollectedSub = events.OnConfirmed<PickupCollectedEvent>(HandlePickupCollected);
     _attackLineMesh = DebugAttackLine.CreateMesh();
@@ -67,6 +67,8 @@ public class VfxManager {
   }
 
   public void Detach() {
+    _turretDeaths?.Dispose();
+    _turretDeaths = null;
     _rewardSub?.Dispose();
     _rewardSub = null;
     _pickupCollectedSub?.Dispose();
@@ -205,8 +207,7 @@ public class VfxManager {
   private void HandleTurretDestroyed(TurretDestroyedEvent evt) {
     if (_view == null) return;
     var position = ResolveDeathPosition(evt.UnitId, evt.Position);
-    SpawnDeathExplosion(position);
-    SpawnDeathTint(ref _turretScene, TurretScenePath, position);
+    _turretDeaths?.Play(position);
   }
 
   private void HandleCrystalDestroyed(CrystalDestroyedEvent evt) {

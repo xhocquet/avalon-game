@@ -118,6 +118,10 @@ public partial class LoadingScreen : CanvasLayer {
         FinishStage(3, stageStarted, warmed ? "done" : "skipped");
       }
       else _stageStates[3] = "skipped";
+      var turretEffects = AddTask(4, "Warm turret flames and explosions", TurretDeathPool.ScenePath);
+      StartTask(turretEffects);
+      await TurretDeathPool.WarmupAsync(this);
+      FinishTask(turretEffects);
       var firstFrame = AddTask(4, "Draw destination scene");
       StartTask(firstFrame);
       SetProgress(100);
@@ -176,6 +180,8 @@ public partial class LoadingScreen : CanvasLayer {
     foreach (var path in HoverOutlineRenderer.PreloadPaths) Add(path);
     Add(Scenes.TeamBase);
     Add(Scenes.Turret);
+    Add(TurretDeathPool.FireScenePath);
+    Add(TurretDeathPool.ScenePath);
     Add(Scenes.WaterResource);
     Add(Scenes.Oasis);
     Add(gameType.WorldScenePath);
