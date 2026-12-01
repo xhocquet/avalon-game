@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" path="res://Assets/Portraits/Minimap/Base.webp" id="6_minimap"]
 [ext_resource type="PackedScene" uid="uid://bw6nrf2agdrdd" path="res://Scenes/UI/Icons/MinimapMarker.tscn" id="minimap_marker"]
 [ext_resource type="Script" path="res://Scripts/UI/MinimapIconData.cs" id="minimap_data"]
+[ext_resource type="PackedScene" path="res://Scenes/FX/StructureTargetLine.tscn" id="target_line"]
 
 [sub_resource type="Resource" id="MinimapIcon_structure"]
 script = ExtResource("minimap_data")
@@ -34,3 +35,5 @@ transform = Transform3D(0.37554497, 0, -0.9268041, 0, 1, 0, 0.9268041, 0, 0.3755
 
 [node name="MinimapMarker" parent="." index="5" instance=ExtResource("minimap_marker")]
 Icon = SubResource("MinimapIcon_structure")
+
+[node name="StructureTargetLine" parent="." index="6" instance=ExtResource("target_line")]

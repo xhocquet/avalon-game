@@ -23,7 +23,7 @@ public class VfxManager {
 
   // Non-body child nodes that ship inside the unit prefab; tinting/showing them as part of the
   // corpse would look wrong, so they're hidden on the spawned silhouette.
-  private static readonly string[] NonBodyNodes = { "LoadingIndicator", "SelectionIndicator" };
+  private static readonly string[] NonBodyNodes = { "LoadingIndicator", "SelectionIndicator", "StructureTargetLine" };
 
   private static PackedScene _explosionScene;
   private static PackedScene _turretScene;

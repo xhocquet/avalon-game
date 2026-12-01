@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Scripts/FX/StructureTargetLine.cs" id="1_script"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_line"]
+size = Vector3(0.06, 0.025, 1)
+
+[node name="StructureTargetLine" type="MeshInstance3D" groups=["hover_outline_exclude"]]
+visible = false
+layers = 4
+cast_shadow = 0
+mesh = SubResource("BoxMesh_line")
+script = ExtResource("1_script")
