@@ -73,8 +73,10 @@ public partial class HealthBars : Control {
       var level = 1;
       var playerName = "";
       var hasSkillUpgrade = false;
+      var isLocalHero = false;
       if (isHero) {
         ref readonly var hero = ref frame.GetReadOnly<Hero>(entity);
+        isLocalHero = hero.PlayerId == view.Engine.LocalPlayerId;
         height = frame.AssetRegistry.Get<HeroStatsAsset>(hero.HeroStatsAssetId).HealthBarHeight.ToFloat();
         level = frame.Has<Experience>(entity) ? frame.GetReadOnly<Experience>(entity).Level : 1;
         hasSkillUpgrade = HasAvailableSkillUpgrade?.Invoke(hero.PlayerId) ?? false;
@@ -113,7 +115,7 @@ public partial class HealthBars : Control {
       }
       bar.Position = (point + new Vector2(-bar.BarWidth * 0.5f, BarScreenOffsetY)).Round();
       bar.SetState(health.Current.ToFloat(), maxHealth, health.Mana.ToFloat(), stats.MaxMana.ToFloat(), level,
-        playerName, color);
+        playerName, color, isLocalHero);
       bar.Show();
     }
 
@@ -142,6 +144,7 @@ public partial class HealthBars : Control {
 
   private void ReturnBar(UnitHealthBar bar) {
     bar.Hide();
+    bar.ResetState();
     bar.NameMessages.Reset();
     _idle[bar.Tier].Push(bar);
   }

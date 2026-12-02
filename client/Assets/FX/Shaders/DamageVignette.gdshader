@@ -1,7 +1,7 @@
 shader_type canvas_item;
 render_mode unshaded;
 
-uniform float glow_width_px = 120.0;
+uniform float glow_width_px = 60.0;
 
 void fragment() {
   vec2 edge_distance_px = min(SCREEN_UV, vec2(1.0) - SCREEN_UV) / SCREEN_PIXEL_SIZE;
