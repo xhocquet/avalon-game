@@ -15,7 +15,7 @@ script = ExtResource("minimap_data")
 Texture = ExtResource("6_minimap")
 WorldSize = Vector2(8.1, 8.25)
 
-[node name="TeamBase" unique_id=216888927 groups=["units"] instance=ExtResource("1_4xxri")]
+[node name="TeamBase" unique_id=216888927 groups=["units", "vision_building"] instance=ExtResource("1_4xxri")]
 script = ExtResource("5_entity")
 
 [node name="tripo_node_1a1fc3ea-4a20-4987-8a39-fee792b04a50" parent="." index="0" unique_id=1057186293]

@@ -22,6 +22,10 @@ config/features=PackedStringArray("4.6", "C#", "Forward Plus")
 
 CursorManager="*res://Scripts/Input/CursorManager.cs"
 
+[avalon]
+
+vision/buildings_block_sight=false
+
 [display]
 
 window/size/viewport_width=1600

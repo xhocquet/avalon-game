@@ -56,6 +56,17 @@ public partial class VisionMapPlugin : EditorPlugin {
     _xray = new CheckBox { Text = "Show through geometry", ButtonPressed = true };
     _xray.Toggled += _ => Rebuild();
     _dock.AddChild(_xray);
+    var buildings = new CheckBox {
+      Text = "Buildings block sight (rebake required)",
+      ButtonPressed = ProjectSettings.GetSetting(VisionMapBaker.BuildingsBlockSightSetting, false).AsBool()
+    };
+    buildings.Toggled += enabled => {
+      ProjectSettings.SetSetting(VisionMapBaker.BuildingsBlockSightSetting, enabled);
+      var error = ProjectSettings.Save();
+      if (error != Error.Ok) GD.PushError($"Could not save vision bake setting: {error}");
+      _status.Text = "Bake setting changed. Run just export-scene-data, then reload saved bake.";
+    };
+    _dock.AddChild(buildings);
     var reload = new Button { Text = "Reload saved bake" };
     reload.Pressed += ReloadData;
     _dock.AddChild(reload);

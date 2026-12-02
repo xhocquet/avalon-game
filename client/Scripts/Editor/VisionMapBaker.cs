@@ -8,23 +8,27 @@ using xpTURN.Klotho.Deterministic.Math;
 namespace Meesles.Avalon;
 
 public static class VisionMapBaker {
+  public const string BuildingsBlockSightSetting = "avalon/vision/buildings_block_sight";
+
   public static void Populate(Node root, MapLayoutAsset layout) {
     var region = FindRegion(root) ?? throw new InvalidOperationException("Vision bake requires a NavigationRegion3D.");
     using var mesh = (NavigationMesh)region.NavigationMesh.Duplicate();
-    mesh.AgentRadius = mesh.CellSize; // Minimum one-voxel clearance.
+    mesh.AgentRadius = Mathf.Max(0.5f, mesh.CellSize); // Minimum one-voxel clearance.
     mesh.ClearPolygons();
     using var source = new NavigationMeshSourceGeometryData3D();
     var gates = region.GetNodeOrNull<Node>("Gates");
-    var gateIndex = gates?.GetIndex() ?? 0;
-    if (gates != null) region.RemoveChild(gates);
+    var buildingsBlockSight = ProjectSettings.GetSetting(BuildingsBlockSightSetting, false).AsBool();
+    var excluded = new List<(Node Node, Node Parent, int Index)>();
+    CollectExcluded(region, gates, buildingsBlockSight, excluded);
+    foreach (var entry in excluded) entry.Parent.RemoveChild(entry.Node);
     try {
       NavigationServer3D.ParseSourceGeometryData(mesh, source, region);
       NavigationServer3D.BakeFromSourceGeometryData(mesh, source);
     }
     finally {
-      if (gates != null) {
-        region.AddChild(gates);
-        region.MoveChild(gates, gateIndex);
+      foreach (var entry in excluded) {
+        entry.Parent.AddChild(entry.Node);
+        entry.Parent.MoveChild(entry.Node, entry.Index);
       }
     }
 
@@ -75,7 +79,18 @@ public static class VisionMapBaker {
     layout.VisionSize = new FPVector2((Mathf.Ceil(max.X) - Mathf.Floor(min.X)).ToFP64(),
       (Mathf.Ceil(max.Y) - Mathf.Floor(min.Y)).ToFP64());
     layout.VisionCellSize = FP64.FromInt(4); // Matches the deterministic navmesh broad phase.
-    GD.Print($"[VisionMapBaker] {layout.MapName}: {edges.Count / 2} sight boundaries");
+    GD.Print($"[VisionMapBaker] {layout.MapName}: {edges.Count / 2} sight boundaries, buildings block sight: {buildingsBlockSight}, excluded: {excluded.Count}");
+  }
+
+  private static void CollectExcluded(Node node, Node gates, bool buildingsBlockSight,
+    List<(Node Node, Node Parent, int Index)> excluded) {
+    foreach (var child in node.GetChildren()) {
+      if (child == gates || child.IsInGroup("vision_bake_exclude") ||
+          (!buildingsBlockSight && child.IsInGroup("vision_building")))
+        excluded.Add((child, node, child.GetIndex()));
+      else
+        CollectExcluded(child, gates, buildingsBlockSight, excluded);
+    }
   }
 
   private static NavigationRegion3D FindRegion(Node node) {

@@ -28,7 +28,7 @@ shader_parameter/fill_value = 0.70000001043084
 material = SubResource("ShaderMaterial_loading")
 center_offset = Vector3(0, 0.1, 0)
 
-[node name="Turret2" unique_id=1786945830 instance=ExtResource("1_w6etq")]
+[node name="Turret2" unique_id=1786945830 groups=["vision_building"] instance=ExtResource("1_w6etq")]
 script = ExtResource("2_entity")
 ArrowVolleyScene = ExtResource("6_volley")
 

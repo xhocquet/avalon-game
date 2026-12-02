@@ -17,7 +17,7 @@ script = ExtResource("minimap_data")
 Texture = ExtResource("5_minimap")
 WorldSize = Vector2(0.0372104, 0.0498712)
 
-[node name="WaterOasis" type="Node3D" unique_id=73074752]
+[node name="WaterOasis" type="Node3D" unique_id=73074752 groups=["vision_building"]]
 transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 0, 0, 0)
 script = ExtResource("2_prop")
 PropName = "Water Oasis"

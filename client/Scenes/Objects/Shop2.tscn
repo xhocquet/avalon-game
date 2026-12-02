@@ -13,7 +13,7 @@ script = ExtResource("minimap_data")
 Texture = ExtResource("5_minimap")
 WorldSize = Vector2(5.25, 8.325)
 
-[node name="Shop2" unique_id=1296436874 instance=ExtResource("1_model")]
+[node name="Shop2" unique_id=1296436874 groups=["vision_building"] instance=ExtResource("1_model")]
 script = ExtResource("2_shop")
 
 [node name="Base" parent="." index="0" unique_id=256313699]
