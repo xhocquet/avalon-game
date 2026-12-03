@@ -23,6 +23,7 @@
 [ext_resource type="Texture2D" uid="uid://dc0topnlsqxjd" path="res://Assets/Portraits/Minimap/CrystalWarrior.webp" id="30_ticker_crystal"]
 [ext_resource type="Texture2D" uid="uid://beyr1uc27gjmt" path="res://Assets/Portraits/Minimap/AllHairWizard.webp" id="31_ticker_wizard"]
 [ext_resource type="Script" uid="uid://c72853l2pt3e0" path="res://Scripts/UI/MinimapPath.cs" id="minimap_path"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/MatchPlayerSlot.tscn" id="32_player_slot"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_ie3ut"]
 font_size = 32
@@ -138,6 +139,46 @@ offset_bottom = 16.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="OuterLeftPlayerSlot" parent="DefaultUI" instance=ExtResource("32_player_slot")]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -224.0
+offset_right = -160.0
+offset_bottom = 64.0
+grow_horizontal = 2
+
+[node name="LeftPlayerSlot" parent="DefaultUI" instance=ExtResource("32_player_slot")]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -152.0
+offset_right = -88.0
+offset_bottom = 64.0
+grow_horizontal = 2
+
+[node name="RightPlayerSlot" parent="DefaultUI" instance=ExtResource("32_player_slot")]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 88.0
+offset_right = 152.0
+offset_bottom = 64.0
+grow_horizontal = 2
+
+[node name="OuterRightPlayerSlot" parent="DefaultUI" instance=ExtResource("32_player_slot")]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 160.0
+offset_right = 224.0
+offset_bottom = 64.0
+grow_horizontal = 2
+
 [node name="MatchTimerLabel" type="Label" parent="DefaultUI" unique_id=1400288027]
 layout_mode = 1
 anchors_preset = 5
@@ -145,7 +186,7 @@ anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -80.0
 offset_right = 80.0
-offset_bottom = 48.0
+offset_bottom = 64.0
 grow_horizontal = 2
 theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = ExtResource("16_grid_panel")
