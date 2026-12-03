@@ -156,6 +156,7 @@ public partial class MultiplayerGameNode : GameNode {
   }
 
   private void OnSessionReady(bool autoReady) {
+    GameUi.SetLocalPlayerId(_session.LocalPlayerId);
     IKlothoEngine engine = _session.Engine; // IsResimulation is a default interface member
     SimLog.BindStage(() => engine.IsResimulation);
     Input.BindEngine(engine);

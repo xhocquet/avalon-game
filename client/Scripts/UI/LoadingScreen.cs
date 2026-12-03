@@ -9,6 +9,7 @@ namespace Meesles.Avalon;
 
 public partial class LoadingScreen : CanvasLayer {
   private static LoadingScreen _active;
+  public static bool IsLoading => IsInstanceValid(_active);
   private readonly List<Resource> _resources = new();
   private ProgressBar _bar;
   private Label _percentage;
@@ -175,6 +176,7 @@ public partial class LoadingScreen : CanvasLayer {
       Add(faction.MinionScenePath);
       Add(faction.HeroPortraitTexturePath);
       Add(faction.MinionPortraitTexturePath);
+      Add(faction.MinimapPortraitTexturePath);
     }
     foreach (var path in SkillEffectCatalog.ScenePaths) Add(path);
     foreach (var path in HoverOutlineRenderer.PreloadPaths) Add(path);

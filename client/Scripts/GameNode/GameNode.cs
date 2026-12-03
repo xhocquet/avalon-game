@@ -175,10 +175,12 @@ public abstract partial class GameNode : Node {
   protected void BindTeamBaseCleanup(SimEventHub events, IKlothoEngine engine) {
     _teamCleanupEngine = engine;
     _teamCleanupComplete = false;
+    GameUi.SyncMatchPlayers(engine.VerifiedFrame.Frame);
     events.OnConfirmed<TeamPrunedEvent>(evt => FreeTeamBase(evt.TeamId));
   }
 
   public override void _Process(double delta) {
+    GameUi?.SyncMatchPlayers(_teamCleanupEngine?.VerifiedFrame.Frame);
     if (_teamCleanupComplete) return;
     var frame = _teamCleanupEngine?.VerifiedFrame.Frame;
     if (frame == null || !frame.TryGetSingleton<MatchSetupState>(out var setup) ||

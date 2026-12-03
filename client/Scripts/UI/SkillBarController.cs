@@ -204,12 +204,10 @@ public class SkillBarController {
     return $"{name}\n{cooldown}{levels}{blurb}";
   }
 
-  // Replace skill placeholders while preserving the authored passive icon.
   private void Build() {
     if (_grid == null) return;
 
     foreach (var child in _grid.GetChildren()) {
-      if (child.Name == "PassiveIcon") continue;
       _grid.RemoveChild(child);
       child.QueueFree();
     }

@@ -108,6 +108,7 @@ public partial class GameUI : CanvasLayer, IViewHud {
   public PredictedPurchaseState PredictedPurchases { get; } = new();
 
   private Label _timerLabel;
+  private Meesles.Avalon.Client.MatchPlayersController _matchPlayers;
   private Meesles.Avalon.Client.MinimapView _minimap;
   private VisionRenderer _visionRenderer;
   private TextureRect _portraitTexture;
@@ -166,6 +167,7 @@ public partial class GameUI : CanvasLayer, IViewHud {
   }
 
   public void SetLocalPlayerId(int? playerId) {
+    _matchPlayers?.Clear();
     _localUnitId = 0;
     _damageTween?.Kill();
     if (_damageGlow != null) _damageGlow.Modulate = new Color(1, 1, 1, 0);
@@ -253,6 +255,8 @@ public partial class GameUI : CanvasLayer, IViewHud {
   }
 
   public override void _Ready() {
+    _matchPlayers = new Meesles.Avalon.Client.MatchPlayersController(GetNode<Control>("DefaultUI"));
+    RenderingServer.FramePreDraw += SyncMatchPlayerState;
     _deathTint = GetNode<ColorRect>("%DeathTint");
     _timerBar = GetNode<LoadingBar>("%TimerBar");
     _statusEffectTimers.Enable(StatusEffectKind.Silence, "Silenced");
@@ -372,10 +376,16 @@ public partial class GameUI : CanvasLayer, IViewHud {
   }
 
   public override void _ExitTree() {
+    RenderingServer.FramePreDraw -= SyncMatchPlayerState;
     UnbindSimEvents();
     _announceTween?.Kill();
     _damageTween?.Kill();
   }
+
+  public void SyncMatchPlayers(Frame frame) => _matchPlayers?.Sync(frame, _localPlayerId);
+
+  private void SyncMatchPlayerState() => _matchPlayers?.SyncState(GetViewport().GetCamera3D(), GetTree(),
+    Visible && GetNode<Control>("DefaultUI").IsVisibleInTree() && !LoadingScreen.IsLoading);
 
   // Called by the owning GameNode once a session's engine is attached. GameUI is one of many UI
   // listeners; each subscribes to just the events it renders and reacts in its own handler. The

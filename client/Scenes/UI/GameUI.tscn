@@ -40,6 +40,30 @@ border_color = Color(0.25, 0.75, 0.95, 1)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_71wt1"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_team_two_preview"]
+resource_local_to_scene = true
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.95, 0.35, 0.28, 1)
+draw_center = false
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_neutral_team_preview"]
+resource_local_to_scene = true
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.55, 0.85, 0.35, 1)
+draw_center = false
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_low_health_preview"]
+bg_color = Color(0.95, 0.35, 0.28, 1)
+anti_aliasing = false
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_stats_border"]
 draw_center = false
 border_width_left = 1
@@ -144,9 +168,10 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -224.0
-offset_right = -160.0
-offset_bottom = 64.0
+offset_left = -222.0
+offset_top = 2.0
+offset_right = -162.0
+offset_bottom = 62.0
 grow_horizontal = 2
 
 [node name="LeftPlayerSlot" parent="DefaultUI" instance=ExtResource("32_player_slot")]
@@ -154,29 +179,56 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -152.0
-offset_right = -88.0
-offset_bottom = 64.0
+offset_left = -150.0
+offset_top = 2.0
+offset_right = -90.0
+offset_bottom = 62.0
 grow_horizontal = 2
+
+[node name="Portrait" parent="DefaultUI/LeftPlayerSlot" index="0"]
+texture = ExtResource("29_ticker_pickle")
+
+[node name="UnknownPlayer" parent="DefaultUI/LeftPlayerSlot" index="1"]
+visible = false
+
+[node name="HealthBar" parent="DefaultUI/LeftPlayerSlot" index="2"]
+theme_override_styles/fill = SubResource("StyleBoxFlat_low_health_preview")
+value = 0.15
 
 [node name="RightPlayerSlot" parent="DefaultUI" instance=ExtResource("32_player_slot")]
+theme_override_styles/panel = SubResource("StyleBoxFlat_team_two_preview")
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = 88.0
-offset_right = 152.0
-offset_bottom = 64.0
+offset_left = 90.0
+offset_top = 2.0
+offset_right = 150.0
+offset_bottom = 62.0
 grow_horizontal = 2
 
+[node name="Portrait" parent="DefaultUI/RightPlayerSlot" index="0"]
+texture = ExtResource("31_ticker_wizard")
+
+[node name="UnknownPlayer" parent="DefaultUI/RightPlayerSlot" index="1"]
+visible = false
+
+[node name="HealthBar" parent="DefaultUI/RightPlayerSlot" index="2"]
+value = 0.0
+
+[node name="RespawnCountdown" parent="DefaultUI/RightPlayerSlot" index="3"]
+visible = true
+
 [node name="OuterRightPlayerSlot" parent="DefaultUI" instance=ExtResource("32_player_slot")]
+theme_override_styles/panel = SubResource("StyleBoxFlat_neutral_team_preview")
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = 160.0
-offset_right = 224.0
-offset_bottom = 64.0
+offset_left = 162.0
+offset_top = 2.0
+offset_right = 222.0
+offset_bottom = 62.0
 grow_horizontal = 2
 
 [node name="MatchTimerLabel" type="Label" parent="DefaultUI" unique_id=1400288027]
@@ -320,26 +372,7 @@ theme_override_styles/panel = ExtResource("16_grid_panel")
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/h_separation = 4
-columns = 5
-
-[node name="PassiveIcon" parent="DefaultUI/BottomBar/HudColumns/VitalsAndSkillsColumn/SkillPanel/SkillGrid" unique_id=1528245098 instance=ExtResource("20_skill_icon")]
-custom_minimum_size = Vector2(43.2, 43.2)
-layout_mode = 2
-size_flags_vertical = 8
-mouse_filter = 2
-texture = ExtResource("4_brown")
-
-[node name="Border" parent="DefaultUI/BottomBar/HudColumns/VitalsAndSkillsColumn/SkillPanel/SkillGrid/PassiveIcon" index="0" unique_id=1045063515]
-visible = false
-
-[node name="UpgradeHint" parent="DefaultUI/BottomBar/HudColumns/VitalsAndSkillsColumn/SkillPanel/SkillGrid/PassiveIcon" index="1" unique_id=1602585339]
-visible = false
-
-[node name="Number" parent="DefaultUI/BottomBar/HudColumns/VitalsAndSkillsColumn/SkillPanel/SkillGrid/PassiveIcon" index="2" unique_id=652395529]
-visible = false
-
-[node name="Hotkey" parent="DefaultUI/BottomBar/HudColumns/VitalsAndSkillsColumn/SkillPanel/SkillGrid/PassiveIcon" index="3" unique_id=1529545902]
-visible = false
+columns = 4
 
 [node name="SkillQ" parent="DefaultUI/BottomBar/HudColumns/VitalsAndSkillsColumn/SkillPanel/SkillGrid" unique_id=1222214380 instance=ExtResource("20_skill_icon")]
 layout_mode = 2
@@ -831,7 +864,8 @@ visible = false
 
 [node name="TabUI" parent="." unique_id=313774460 instance=ExtResource("23_tab_ui")]
 
-[editable path="DefaultUI/BottomBar/HudColumns/VitalsAndSkillsColumn/SkillPanel/SkillGrid/PassiveIcon"]
+[editable path="DefaultUI/RightPlayerSlot"]
+[editable path="DefaultUI/LeftPlayerSlot"]
 [editable path="DefaultUI/MatchTickerPanel/Rows/DeathEvent"]
 [editable path="DefaultUI/MatchTickerPanel/Rows/DeathEvent2"]
 [editable path="DefaultUI/MatchTickerPanel/Rows/DeathEvent3"]
